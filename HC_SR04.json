@@ -1,0 +1,294 @@
+[
+    {
+        "id": "48a9f94090c2d413",
+        "type": "tab",
+        "label": "HC-SR04",
+        "disabled": false,
+        "info": "Hoàn thiện Yêu cầu #4 (ID 7): Lọc trùng sự kiện đứng gần cửa, nhận ngưỡng động và lưu lịch sử + thống kê ngày/tháng lên Firebase."
+    },
+    {
+        "id": "447e7f5af7bdfcc5",
+        "type": "mqtt in",
+        "z": "48a9f94090c2d413",
+        "name": "Nhận khoảng cách HC-SR04",
+        "topic": "nhom10/cua/khoang-cach",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "138fb718abe1d4cf",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 140,
+        "y": 240,
+        "wires": [
+            [
+                "bc715d3aa7e2db9c",
+                "085ee4eac414f3b0"
+            ]
+        ]
+    },
+    {
+        "id": "bc715d3aa7e2db9c",
+        "type": "function",
+        "z": "48a9f94090c2d413",
+        "name": "Format hiển thị UI",
+        "func": "const kc = Number(msg.payload);\nif (!isNaN(kc) && kc > 0) {\n    msg.payload = kc + \" cm\";\n    return msg;\n}\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 410,
+        "y": 140,
+        "wires": [
+            [
+                "a704206c9f06fce7"
+            ]
+        ]
+    },
+    {
+        "id": "a704206c9f06fce7",
+        "type": "link out",
+        "z": "48a9f94090c2d413",
+        "name": "DISTANCE_TO_WEB",
+        "mode": "link",
+        "links": [
+            "4ce76a1e065ad1e9"
+        ],
+        "x": 615,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "085ee4eac414f3b0",
+        "type": "function",
+        "z": "48a9f94090c2d413",
+        "name": "Xử lý sự kiện đứng gần cửa",
+        "func": "const BASE_URL = \"https://vl-smarthouse-default-rtdb.asia-southeast1.firebasedatabase.app\";\nconst kc = Number(msg.payload);\nif (isNaN(kc) || kc <= 0) return null;\n\nconst nguong = Number(global.get(\"nguong\")) || 30;\nconst baoVe = Boolean(global.get(\"cheDoBaoVe\"));\nconst tsBaoVe = global.get(\"timestampBaoVe\") || \"Chưa bật/tắt\";\nconst daPhatHien = Boolean(global.get(\"daPhatHienTruocCua\"));\n\n// Nếu vật thể bước vào vùng < ngưỡng và trước đó chưa ghi nhận -> Ghi 1 sự kiện duy nhất\nif (kc < nguong) {\n    if (daPhatHien) {\n        node.status({ fill: \"yellow\", shape: \"dot\", text: \"Đang đứng gần (\" + kc + \"cm < \" + nguong + \"cm)\" });\n        return null;\n    }\n\n    global.set(\"daPhatHienTruocCua\", true);\n    node.status({ fill: \"red\", shape: \"dot\", text: \"Ghi sự kiện: \" + kc + \"cm\" });\n\n    const now = new Date();\n    const thoiDiem = now.toLocaleString(\"vi-VN\");\n    const thang = now.getFullYear() + \"-\" + String(now.getMonth() + 1).padStart(2, \"0\");\n    const ngay = thang + \"-\" + String(now.getDate()).padStart(2, \"0\");\n\n    // Output 1: Ghi chi tiết sự kiện lên lịch sử (ID 7)\n    const msgSuKien = {\n        method: \"POST\",\n        url: BASE_URL + \"/lich_su_su_kien.json\",\n        payload: {\n            thoi_diem: thoiDiem,\n            ngay: ngay,\n            thang: thang,\n            su_kien: \"Phát hiện vật thể trước cửa\",\n            khoang_cach: kc + \" cm\",\n            che_do_bao_ve: baoVe ? \"Bật\" : \"Tắt\",\n            timestamp_bao_ve: tsBaoVe\n        }\n    };\n\n    // Output 2: Cập nhật trạng thái mới nhất\n    const msgHienTai = {\n        method: \"PATCH\",\n        url: BASE_URL + \"/trang_thai_hien_tai.json\",\n        payload: {\n            khoang_cach_gan_nhat: kc + \" cm\",\n            lan_phat_hien_gan_nhat: thoiDiem,\n            che_do_bao_ve: baoVe ? \"Bật\" : \"Tắt\",\n            nguong_hien_tai: nguong + \" cm\"\n        }\n    };\n\n    // Output 3: Gửi yêu cầu GET đọc số lượt hiện tại trong ngày từ Firebase để cộng dồn chính xác\n    const msgDocLuot = {\n        method: \"GET\",\n        url: BASE_URL + \"/thong_ke_ngay/\" + ngay + \"/so_luot.json\",\n        ngay: ngay,\n        thang: thang\n    };\n\n    return [msgSuKien, msgHienTai, msgDocLuot];\n}\n\n// Khi người rời đi (kc >= nguong) -> Mở khóa cờ để sẵn sàng đếm lượt tiếp theo\nif (daPhatHien) {\n    global.set(\"daPhatHienTruocCua\", false);\n}\nnode.status({ fill: \"green\", shape: \"ring\", text: \"Trống | Ngưỡng: \" + nguong + \"cm\" });\nreturn null;",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "global.set(\"daPhatHienTruocCua\", false);\nif (!global.get(\"nguong\")) global.set(\"nguong\", 30);",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 240,
+        "wires": [
+            [
+                "4efd2c8a69b31199"
+            ],
+            [
+                "4efd2c8a69b31199"
+            ],
+            [
+                "f1a2b3c4d5e60001"
+            ]
+        ]
+    },
+    {
+        "id": "f1a2b3c4d5e60001",
+        "type": "http request",
+        "z": "48a9f94090c2d413",
+        "name": "Đọc số lượt cũ trong ngày",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 450,
+        "y": 340,
+        "wires": [
+            [
+                "f1a2b3c4d5e60002"
+            ]
+        ]
+    },
+    {
+        "id": "f1a2b3c4d5e60002",
+        "type": "function",
+        "z": "48a9f94090c2d413",
+        "name": "Cộng dồn thống kê ngày/tháng",
+        "func": "const BASE_URL = \"https://vl-smarthouse-default-rtdb.asia-southeast1.firebasedatabase.app\";\nconst soLuotCu = Number(msg.payload) || 0;\nconst soLuotMoi = soLuotCu + 1;\n\nmsg.method = \"PUT\";\nmsg.url = BASE_URL + \"/thong_ke_ngay/\" + msg.ngay + \".json\";\nmsg.payload = {\n    ngay: msg.ngay,\n    thang: msg.thang,\n    so_luot: soLuotMoi\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 730,
+        "y": 340,
+        "wires": [
+            [
+                "4efd2c8a69b31199"
+            ]
+        ]
+    },
+    {
+        "id": "4efd2c8a69b31199",
+        "type": "http request",
+        "z": "48a9f94090c2d413",
+        "name": "Ghi dữ liệu lên Firebase",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 810,
+        "y": 220,
+        "wires": [
+            [
+                "310f81ad65d7d0dc"
+            ]
+        ]
+    },
+    {
+        "id": "0bb7d4814e230db0",
+        "type": "link in",
+        "z": "48a9f94090c2d413",
+        "name": "NHAN_LOG_BAO_VE",
+        "links": [
+            "94ce23d3effd8ac7"
+        ],
+        "x": 575,
+        "y": 200,
+        "wires": [
+            [
+                "4efd2c8a69b31199"
+            ]
+        ]
+    },
+    {
+        "id": "310f81ad65d7d0dc",
+        "type": "debug",
+        "z": "48a9f94090c2d413",
+        "name": "Log phản hồi Firebase",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1060,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "f1a2b3c4d5e60003",
+        "type": "mqtt in",
+        "z": "48a9f94090c2d413",
+        "name": "Nhận ngưỡng từ biến trở",
+        "topic": "nhom10/cua/nguong",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "138fb718abe1d4cf",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 130,
+        "y": 440,
+        "wires": [
+            [
+                "f1a2b3c4d5e60004"
+            ]
+        ]
+    },
+    {
+        "id": "f1a2b3c4d5e60004",
+        "type": "function",
+        "z": "48a9f94090c2d413",
+        "name": "Cập nhật ngưỡng khoảng cách",
+        "func": "const val = Number(msg.payload);\nif (!isNaN(val) && val > 0) {\n    global.set(\"nguong\", val);\n    node.status({ fill: \"blue\", shape: \"dot\", text: \"Ngưỡng: \" + val + \" cm\" });\n}\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 450,
+        "y": 440,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "f1a2b3c4d5e60005",
+        "type": "inject",
+        "z": "48a9f94090c2d413",
+        "name": "Test ngưỡng 15 cm",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "15",
+        "payloadType": "num",
+        "x": 130,
+        "y": 500,
+        "wires": [
+            [
+                "f1a2b3c4d5e60004"
+            ]
+        ]
+    },
+    {
+        "id": "f1a2b3c4d5e60006",
+        "type": "inject",
+        "z": "48a9f94090c2d413",
+        "name": "Test ngưỡng 30 cm",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "30",
+        "payloadType": "num",
+        "x": 130,
+        "y": 560,
+        "wires": [
+            [
+                "f1a2b3c4d5e60004"
+            ]
+        ]
+    },
+    {
+        "id": "138fb718abe1d4cf",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "127.0.0.1",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true
+    }
+]
