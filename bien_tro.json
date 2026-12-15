@@ -1,0 +1,252 @@
+[
+    {
+        "id": "303da54b188a9323",
+        "type": "tab",
+        "label": "Biến trở điều chỉnh khoảng cách phát hiện người",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "38f58a0a3ed57d03",
+        "type": "mqtt in",
+        "z": "303da54b188a9323",
+        "name": "Ngưỡng nhận biến trở",
+        "topic": "nhom10/cua/nguong",
+        "qos": "2",
+        "datatype": "auto",
+        "broker": "138fb718abe1d4cf",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 200,
+        "y": 120,
+        "wires": [
+            [
+                "1c3812b3574967e8"
+            ]
+        ]
+    },
+    {
+        "id": "1c3812b3574967e8",
+        "type": "json",
+        "z": "303da54b188a9323",
+        "name": "",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 310,
+        "y": 200,
+        "wires": [
+            [
+                "89db42ae3b6e9721"
+            ]
+        ]
+    },
+    {
+        "id": "89db42ae3b6e9721",
+        "type": "function",
+        "z": "303da54b188a9323",
+        "name": "Xử lý ngưỡng",
+        "func": "// Lấy giá trị ngưỡng (cm) từ gói tin ESP32 gửi lên\nlet nguong = Number(msg.payload.threshold);\n\n// Lưu lại vào biến toàn cục của Flow để so sánh với HC-SR04 và cho Chatbot đọc\nflow.set(\"door_threshold\", nguong);\n\n// Đưa số đo ra msg.payload để hiển thị lên giao diện Dashboard\nmsg.payload = nguong;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 220,
+        "y": 320,
+        "wires": [
+            [
+                "dc326e700da41e4a"
+            ]
+        ]
+    },
+    {
+        "id": "dc326e700da41e4a",
+        "type": "ui-gauge",
+        "z": "303da54b188a9323",
+        "name": "",
+        "group": "84daf266fedf6751",
+        "order": 0,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Ngưỡng phát hiện vật thể",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "cm",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "5",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "25",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "40",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": "5",
+        "max": "50",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 390,
+        "y": 420,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "138fb718abe1d4cf",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "broker.hivemq.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "84daf266fedf6751",
+        "type": "ui-group",
+        "name": "Ngưỡng khoảng cách (Biến trở)",
+        "page": "82121633e13d3245",
+        "width": 6,
+        "height": 1,
+        "order": -1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "82121633e13d3245",
+        "type": "ui-page",
+        "name": "Quản lý cửa",
+        "ui": "f2a9b8aa43d21dad",
+        "path": "/quan-ly-cua",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "2c957934c31a3579",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "f2a9b8aa43d21dad",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "2c957934c31a3579",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "c24dd4ed29a0228c",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.35.0"
+        }
+    }
+]
