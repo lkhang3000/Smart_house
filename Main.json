@@ -1,0 +1,515 @@
+[
+    {
+        "id": "cc1a9badf7d4b944",
+        "type": "tab",
+        "label": "Đồ án cửa thông minh",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "86d8121a48faf597",
+        "type": "ui-template",
+        "z": "cc1a9badf7d4b944",
+        "group": "92c1d530fa1f8e77",
+        "page": "",
+        "ui": "",
+        "name": "Thẻ chế độ bảo vệ",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n  <section class=\"bao-ve-card\">\n    <h3>Chế độ bảo vệ</h3>\n    <p class=\"bao-ve-id\"></p>\n    <strong class=\"bao-ve-state\">\n      {{ dangBat ? 'Đang bật' : 'Đang tắt' }}\n    </strong>\n\n    <div class=\"bao-ve-footer\">\n      <span>{{ dangBat ? 'LED xanh đang sáng' : 'LED xanh đang tắt' }}</span>\n      <button type=\"button\" @click=\"doiCheDo\">\n        {{ dangBat ? 'Tắt bảo vệ' : 'Bật bảo vệ' }}\n      </button>\n    </div>\n  </section>\n</template>\n\n<script>\nexport default {\n  data() {\n    return { dangBat: false }\n  },\n  methods: {\n    doiCheDo() {\n      this.dangBat = !this.dangBat\n      this.send({ payload: this.dangBat })\n    }\n  }\n}\n</script>\n\n<style>\n.bao-ve-card {\n  box-sizing: border-box;\n  width: 100%;\n  padding: 16px;\n  border: 1px solid #b9c5cb;\n  border-radius: 6px;\n  background: #f2f7fa;\n  color: #20323e;\n}\n\n.bao-ve-card h3 {\n  margin: 0;\n  font-size: 17px;\n}\n\n.bao-ve-id {\n  margin: 6px 0 10px;\n  color: #315a74;\n  font-size: 13px;\n  font-weight: 600;\n}\n\n.bao-ve-state {\n  display: block;\n  font-size: 22px;\n}\n\n.bao-ve-footer {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  margin-top: 8px;\n}\n\n.bao-ve-footer span {\n  color: #52636d;\n  font-size: 13px;\n}\n\n.bao-ve-footer button {\n  padding: 7px 16px;\n  border-radius: 6px;\n  background: #245574;\n  color: white;\n  font-weight: 600;\n  cursor: pointer;\n}\n</style>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 190,
+        "y": 160,
+        "wires": [
+            [
+                "b849f9e124538ec8"
+            ]
+        ]
+    },
+    {
+        "id": "b849f9e124538ec8",
+        "type": "mqtt out",
+        "z": "cc1a9badf7d4b944",
+        "name": "",
+        "topic": "nhom10/cua/bao-ve/lenh",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "138fb718abe1d4cf",
+        "x": 290,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "45a2a3475585f36c",
+        "type": "mqtt in",
+        "z": "cc1a9badf7d4b944",
+        "name": "",
+        "topic": "nhom10/cua/bao-ve/lenh",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "138fb718abe1d4cf",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 230,
+        "y": 360,
+        "wires": [
+            [
+                "203ae8c5b7755f57",
+                "51b3d5225c76b822"
+            ]
+        ]
+    },
+    {
+        "id": "203ae8c5b7755f57",
+        "type": "debug",
+        "z": "cc1a9badf7d4b944",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 280,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "24d1b07029fd0953",
+        "type": "ui-template",
+        "z": "cc1a9badf7d4b944",
+        "group": "44bfa883bbb134ff",
+        "page": "",
+        "ui": "",
+        "name": "Thẻ kiểm tra còi",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n  <section class=\"bao-ve-card\">\n    <h3>Kiểm tra còi</h3>\n    <p class=\"bao-ve-id\"></p>\n    <strong class=\"bao-ve-state\">Buzzer</strong>\n\n    <div class=\"bao-ve-footer\">\n      <span>Thử thiết bị từ giao diện web</span>\n      <button type=\"button\" @click=\"send({ payload: 'TEST' })\">\n        Thử còi\n      </button>\n    </div>\n  </section>\n</template>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 200,
+        "y": 540,
+        "wires": [
+            [
+                "7a237f67339149a5"
+            ]
+        ]
+    },
+    {
+        "id": "7a237f67339149a5",
+        "type": "mqtt out",
+        "z": "cc1a9badf7d4b944",
+        "name": "Gửi lệnh thử còi",
+        "topic": "nhom10/cua/coi/lenh",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "138fb718abe1d4cf",
+        "x": 300,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "4364cd4a62a52057",
+        "type": "mqtt in",
+        "z": "cc1a9badf7d4b944",
+        "name": "Nhận lệnh thử còi",
+        "topic": "nhom10/cua/coi/lenh",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "138fb718abe1d4cf",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 210,
+        "y": 700,
+        "wires": [
+            [
+                "203ae8c5b7755f57"
+            ]
+        ]
+    },
+    {
+        "id": "d5d5d5403937232f",
+        "type": "ui-text",
+        "z": "cc1a9badf7d4b944",
+        "group": "e5da5306a7f81f7f",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Khoảng cách.",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 820,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "962aa824f7afc62c",
+        "type": "ui-template",
+        "z": "cc1a9badf7d4b944",
+        "group": "0db051598885ebc9",
+        "page": "",
+        "ui": "",
+        "name": "Thẻ chatbot",
+        "order": 2,
+        "width": "7",
+        "height": "4",
+        "head": "",
+        "format": "<template>\n  <div class=\"pa-3\">\n    <p><strong>Bạn:</strong> Lần gần nhất cảm biến phát hiện vật thể là khi nào?</p>\n    <p><strong>Chatbot:</strong> Lần phát hiện gần nhất được ghi nhận lúc 08:15.</p>\n\n    <form class=\"d-flex align-center ga-2 mt-3\" @submit.prevent=\"sendQuestion\">\n      <v-text-field\n        v-model=\"question\"\n        label=\"Nhập câu hỏi\"\n        density=\"compact\"\n        hide-details\n      ></v-text-field>\n      <v-btn type=\"submit\" color=\"primary\" :disabled=\"!question.trim()\">\n        Gửi\n      </v-btn>\n    </form>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return { question: '' }\n  },\n  methods: {\n    sendQuestion() {\n      const question = this.question.trim()\n      if (!question) return\n      this.send({ payload: question })\n      this.question = ''\n    }\n  }\n}\n</script>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 50,
+        "y": 880,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "024b6168d07834cd",
+        "type": "ui-template",
+        "z": "cc1a9badf7d4b944",
+        "group": "514fb9d580306316",
+        "page": "",
+        "ui": "",
+        "name": "Form đăng ký",
+        "order": 1,
+        "width": "12",
+        "height": "5",
+        "head": "",
+        "format": "<template>\n  <form\n    style=\"max-width: 420px; margin: 0 auto; padding: 16px;\"\n    @submit.prevent=\"submitted = true\"\n  >\n    <v-text-field\n      label=\"Tên đăng nhập\"\n      autocomplete=\"username\"\n      variant=\"outlined\"\n      required\n    ></v-text-field>\n\n    <v-text-field\n      label=\"Mật khẩu\"\n      type=\"password\"\n      autocomplete=\"new-password\"\n      variant=\"outlined\"\n      required\n    ></v-text-field>\n\n    <v-btn type=\"submit\" color=\"primary\" block>Đăng ký</v-btn>\n\n    <p v-if=\"submitted\" class=\"mt-3\" role=\"status\">\n      Đây là form mẫu. Tính năng tạo tài khoản sẽ được kết nối sau.\n    </p>\n  </form>\n</template>\n\n<script>\nexport default {\n  data() {\n    return { submitted: false }\n  }\n}\n</script>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 280,
+        "y": 860,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "4ce76a1e065ad1e9",
+        "type": "link in",
+        "z": "cc1a9badf7d4b944",
+        "name": "LINK_TO_DISTANCE",
+        "links": [],
+        "x": 605,
+        "y": 620,
+        "wires": [
+            [
+                "d5d5d5403937232f"
+            ]
+        ]
+    },
+    {
+        "id": "51b3d5225c76b822",
+        "type": "function",
+        "z": "cc1a9badf7d4b944",
+        "name": "Bật/tắt mode bảo vệ",
+        "func": "const BASE_URL = \"https://vl-smarthouse-default-rtdb.asia-southeast1.firebasedatabase.app\";\nconst baoVe = Boolean(msg.payload);\nconst now = new Date();\nconst thoiDiem = now.toLocaleString(\"vi-VN\");\nconst ngay = now.getFullYear() + \"-\" +\n    String(now.getMonth() + 1).padStart(2, \"0\") + \"-\" +\n    String(now.getDate()).padStart(2, \"0\");\n\n// Lưu vào global để tab HC-SR04 đọc được\nglobal.set(\"cheDoBaoVe\", baoVe);\nglobal.set(\"timestampBaoVe\", thoiDiem);\n\n// Output 1: Ghi lịch sử Bật/Tắt bảo vệ lên Firebase\nconst msgLogBaoVe = {\n    method: \"POST\",\n    url: BASE_URL + \"/lich_su_su_kien.json\",\n    payload: {\n        thoi_diem: thoiDiem,\n        ngay: ngay,\n        su_kien: baoVe ? \"Bật bảo vệ\" : \"Tắt bảo vệ\",\n        khoang_cach: \"—\",\n        che_do_bao_ve: baoVe ? \"Bật\" : \"Tắt\",\n        timestamp_bao_ve: thoiDiem\n    }\n};\n\n// Output 2: Cập nhật trạng thái hiện tại\nconst msgTrangThai = {\n    method: \"PATCH\",\n    url: BASE_URL + \"/trang_thai_hien_tai.json\",\n    payload: {\n        che_do_bao_ve: baoVe ? \"Bật\" : \"Tắt\",\n        timestamp_bao_ve: thoiDiem\n    }\n};\n\nreturn [msgLogBaoVe, msgTrangThai];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 640,
+        "y": 280,
+        "wires": [
+            [
+                "94ce23d3effd8ac7"
+            ],
+            [
+                "94ce23d3effd8ac7"
+            ]
+        ]
+    },
+    {
+        "id": "94ce23d3effd8ac7",
+        "type": "link out",
+        "z": "cc1a9badf7d4b944",
+        "name": "MODE_ON_OFF_TO_WEB",
+        "mode": "link",
+        "links": [],
+        "x": 845,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "92c1d530fa1f8e77",
+        "type": "ui-group",
+        "name": "Chế độ bảo vệ",
+        "page": "82121633e13d3245",
+        "width": "4",
+        "height": 1,
+        "order": 4,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "138fb718abe1d4cf",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "127.0.0.1",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "44bfa883bbb134ff",
+        "type": "ui-group",
+        "name": "Kiểm tra còi",
+        "page": "82121633e13d3245",
+        "width": "4",
+        "height": 1,
+        "order": 5,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "e5da5306a7f81f7f",
+        "type": "ui-group",
+        "name": "Cảm biến trước cửa",
+        "page": "82121633e13d3245",
+        "width": "4",
+        "height": 1,
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "0db051598885ebc9",
+        "type": "ui-group",
+        "name": "Hỏi về hệ thống cửa",
+        "page": "82121633e13d3245",
+        "width": "7",
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "514fb9d580306316",
+        "type": "ui-group",
+        "name": "Đăng ký tài khoản",
+        "page": "6f3d8ee0b43a5408",
+        "width": "8",
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "82121633e13d3245",
+        "type": "ui-page",
+        "name": "Quản lý cửa",
+        "ui": "4031b3848a315c13",
+        "path": "/quan-ly-cua",
+        "icon": "door-open",
+        "layout": "grid",
+        "theme": "2c957934c31a3579",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 2,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "6f3d8ee0b43a5408",
+        "type": "ui-page",
+        "name": "Đăng ký",
+        "ui": "4031b3848a315c13",
+        "path": "/dang-ky",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "2c957934c31a3579",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 4,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "4031b3848a315c13",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "2c957934c31a3579",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "fc081c9e95efe35c",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.39.0"
+        }
+    }
+]
