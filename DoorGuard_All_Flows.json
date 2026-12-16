@@ -1,0 +1,1862 @@
+[
+    {
+        "id": "cc1a9badf7d4b944",
+        "type": "tab",
+        "label": "Đồ án cửa thông minh",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "tab_hcsr04_data_clean",
+        "type": "tab",
+        "label": "HC-SR04",
+        "disabled": false,
+        "info": "Yêu cầu #4: Đọc HC-SR04 + biến trở, hiển thị Web và lưu lịch sử sự kiện + thống kê ngày lên Firebase."
+    },
+    {
+        "id": "tab_req5_dashboard_v2",
+        "type": "tab",
+        "label": "Thống kê Firebase",
+        "disabled": false,
+        "info": "Yêu cầu #5 (Dashboard 2.0): Đọc dữ liệu Firebase vẽ biểu đồ cột thống kê ngày và bảng lịch sử sự kiện."
+    },
+    {
+        "id": "tab_req6_pushsafer",
+        "type": "tab",
+        "label": "Cảnh báo Pushsafer",
+        "disabled": false,
+        "info": "Yêu cầu #6 (ID 9): Gửi thông báo nhanh qua Pushsafer khi chế độ bảo vệ đang bật."
+    },
+    {
+        "id": "04b9d2f3597e79f8",
+        "type": "tab",
+        "label": "Chatbot",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "303da54b188a9323",
+        "type": "tab",
+        "label": "Biến trở điều chỉnh khoảng cách phát hiện người",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "fbf5a9767fe79392",
+        "type": "tab",
+        "label": "Đăng ký đăng nhập",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "138fb718abe1d4cf",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "127.0.0.1",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "4031b3848a315c13",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "2c957934c31a3579",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "82121633e13d3245",
+        "type": "ui-page",
+        "name": "Quản lý cửa",
+        "ui": "4031b3848a315c13",
+        "path": "/quan-ly-cua",
+        "icon": "door-open",
+        "layout": "grid",
+        "theme": "2c957934c31a3579",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "6f3d8ee0b43a5408",
+        "type": "ui-page",
+        "name": "Đăng ký",
+        "ui": "4031b3848a315c13",
+        "path": "/dang-ky",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "2c957934c31a3579",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 3,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "92c1d530fa1f8e77",
+        "type": "ui-group",
+        "name": "Chế độ bảo vệ",
+        "page": "82121633e13d3245",
+        "width": "4",
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "44bfa883bbb134ff",
+        "type": "ui-group",
+        "name": "Kiểm tra còi",
+        "page": "82121633e13d3245",
+        "width": "4",
+        "height": 1,
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "e5da5306a7f81f7f",
+        "type": "ui-group",
+        "name": "Cảm biến trước cửa",
+        "page": "82121633e13d3245",
+        "width": "4",
+        "height": 1,
+        "order": 5,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "0db051598885ebc9",
+        "type": "ui-group",
+        "name": "Hỏi về hệ thống cửa",
+        "page": "82121633e13d3245",
+        "width": "7",
+        "height": 1,
+        "order": 4,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "514fb9d580306316",
+        "type": "ui-group",
+        "name": "Đăng ký tài khoản",
+        "page": "6f3d8ee0b43a5408",
+        "width": "8",
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "broker_clean_01",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "127.0.0.1",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true
+    },
+    {
+        "id": "b0ad606b29dd264f",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "ui_page_thongke_v2",
+        "type": "ui-page",
+        "name": "Thống kê & Lịch sử",
+        "ui": "4031b3848a315c13",
+        "path": "/thong-ke",
+        "icon": "chart-bar",
+        "layout": "grid",
+        "theme": "b0ad606b29dd264f",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 2,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "ui_grp_bieudo_v2",
+        "type": "ui-group",
+        "name": "Biểu đồ thống kê theo ngày",
+        "page": "ui_page_thongke_v2",
+        "width": "12",
+        "height": "1",
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "ui_grp_lichsu_v2",
+        "type": "ui-group",
+        "name": "Lịch sử sự kiện gần đây",
+        "page": "ui_page_thongke_v2",
+        "width": "12",
+        "height": "1",
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "broker_ps_06",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "127.0.0.1",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true
+    },
+    {
+        "id": "ui_grp_pushsafer_06",
+        "type": "ui-group",
+        "name": "Thông báo Pushsafer (ID 9)",
+        "page": "58c6f4a7e9f9beb2",
+        "width": "12",
+        "height": "1",
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "58c6f4a7e9f9beb2",
+        "type": "ui-page",
+        "name": "Thông báo",
+        "ui": "4031b3848a315c13",
+        "path": "/thong-bao",
+        "icon": "bell",
+        "layout": "grid",
+        "theme": "2c957934c31a3579",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 4,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "84daf266fedf6751",
+        "type": "ui-group",
+        "name": "Ngưỡng khoảng cách (Biến trở)",
+        "page": "82121633e13d3245",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "86d8121a48faf597",
+        "type": "ui-template",
+        "z": "cc1a9badf7d4b944",
+        "group": "92c1d530fa1f8e77",
+        "page": "",
+        "ui": "",
+        "name": "Thẻ chế độ bảo vệ",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n  <section class=\"bao-ve-card\">\n    <h3>Chế độ bảo vệ</h3>\n    <p class=\"bao-ve-id\"></p>\n    <strong class=\"bao-ve-state\">\n      {{ dangBat ? 'Đang bật' : 'Đang tắt' }}\n    </strong>\n\n    <div class=\"bao-ve-footer\">\n      <span>{{ dangBat ? 'LED xanh đang sáng' : 'LED xanh đang tắt' }}</span>\n      <button type=\"button\" @click=\"doiCheDo\">\n        {{ dangBat ? 'Tắt bảo vệ' : 'Bật bảo vệ' }}\n      </button>\n    </div>\n  </section>\n</template>\n\n<script>\nexport default {\n  data() {\n    return { dangBat: false }\n  },\n  methods: {\n    doiCheDo() {\n      this.dangBat = !this.dangBat\n      this.send({ payload: this.dangBat })\n    }\n  }\n}\n</script>\n\n<style>\n.bao-ve-card {\n  box-sizing: border-box;\n  width: 100%;\n  padding: 16px;\n  border: 1px solid #b9c5cb;\n  border-radius: 6px;\n  background: #f2f7fa;\n  color: #20323e;\n}\n\n.bao-ve-card h3 {\n  margin: 0;\n  font-size: 17px;\n}\n\n.bao-ve-id {\n  margin: 6px 0 10px;\n  color: #315a74;\n  font-size: 13px;\n  font-weight: 600;\n}\n\n.bao-ve-state {\n  display: block;\n  font-size: 22px;\n}\n\n.bao-ve-footer {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  margin-top: 8px;\n}\n\n.bao-ve-footer span {\n  color: #52636d;\n  font-size: 13px;\n}\n\n.bao-ve-footer button {\n  padding: 7px 16px;\n  border-radius: 6px;\n  background: #245574;\n  color: white;\n  font-weight: 600;\n  cursor: pointer;\n}\n</style>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 190,
+        "y": 160,
+        "wires": [
+            [
+                "b849f9e124538ec8"
+            ]
+        ]
+    },
+    {
+        "id": "b849f9e124538ec8",
+        "type": "mqtt out",
+        "z": "cc1a9badf7d4b944",
+        "name": "",
+        "topic": "nhom10/cua/bao-ve/lenh",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "138fb718abe1d4cf",
+        "x": 290,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "45a2a3475585f36c",
+        "type": "mqtt in",
+        "z": "cc1a9badf7d4b944",
+        "name": "",
+        "topic": "nhom10/cua/bao-ve/lenh",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "138fb718abe1d4cf",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 230,
+        "y": 360,
+        "wires": [
+            [
+                "203ae8c5b7755f57",
+                "51b3d5225c76b822"
+            ]
+        ]
+    },
+    {
+        "id": "203ae8c5b7755f57",
+        "type": "debug",
+        "z": "cc1a9badf7d4b944",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 280,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "24d1b07029fd0953",
+        "type": "ui-template",
+        "z": "cc1a9badf7d4b944",
+        "group": "44bfa883bbb134ff",
+        "page": "",
+        "ui": "",
+        "name": "Thẻ kiểm tra còi",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n  <section class=\"bao-ve-card\">\n    <h3>Kiểm tra còi</h3>\n    <p class=\"bao-ve-id\"></p>\n    <strong class=\"bao-ve-state\">Buzzer</strong>\n\n    <div class=\"bao-ve-footer\">\n      <span>Thử thiết bị từ giao diện web</span>\n      <button type=\"button\" @click=\"send({ payload: 'TEST' })\">\n        Thử còi\n      </button>\n    </div>\n  </section>\n</template>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 200,
+        "y": 540,
+        "wires": [
+            [
+                "7a237f67339149a5"
+            ]
+        ]
+    },
+    {
+        "id": "7a237f67339149a5",
+        "type": "mqtt out",
+        "z": "cc1a9badf7d4b944",
+        "name": "Gửi lệnh thử còi",
+        "topic": "nhom10/cua/coi/lenh",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "138fb718abe1d4cf",
+        "x": 300,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "4364cd4a62a52057",
+        "type": "mqtt in",
+        "z": "cc1a9badf7d4b944",
+        "name": "Nhận lệnh thử còi",
+        "topic": "nhom10/cua/coi/lenh",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "138fb718abe1d4cf",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 210,
+        "y": 700,
+        "wires": [
+            [
+                "203ae8c5b7755f57"
+            ]
+        ]
+    },
+    {
+        "id": "d5d5d5403937232f",
+        "type": "ui-text",
+        "z": "cc1a9badf7d4b944",
+        "group": "e5da5306a7f81f7f",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Khoảng cách.",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 820,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "4ce76a1e065ad1e9",
+        "type": "link in",
+        "z": "cc1a9badf7d4b944",
+        "name": "LINK_TO_DISTANCE",
+        "links": [],
+        "x": 605,
+        "y": 620,
+        "wires": [
+            [
+                "d5d5d5403937232f"
+            ]
+        ]
+    },
+    {
+        "id": "51b3d5225c76b822",
+        "type": "function",
+        "z": "cc1a9badf7d4b944",
+        "name": "Bật/tắt mode bảo vệ",
+        "func": "const BASE_URL = \"https://vl-smarthouse-default-rtdb.asia-southeast1.firebasedatabase.app\";\nconst baoVe = Boolean(msg.payload);\nconst now = new Date();\nconst thoiDiem = now.toLocaleString(\"vi-VN\");\nconst ngay = now.getFullYear() + \"-\" +\n    String(now.getMonth() + 1).padStart(2, \"0\") + \"-\" +\n    String(now.getDate()).padStart(2, \"0\");\n\n// Lưu vào global để tab HC-SR04 đọc được\nglobal.set(\"cheDoBaoVe\", baoVe);\nglobal.set(\"timestampBaoVe\", thoiDiem);\n\n// Output 1: Ghi lịch sử Bật/Tắt bảo vệ lên Firebase\nconst msgLogBaoVe = {\n    method: \"POST\",\n    url: BASE_URL + \"/lich_su_su_kien.json\",\n    payload: {\n        thoi_diem: thoiDiem,\n        ngay: ngay,\n        su_kien: baoVe ? \"Bật bảo vệ\" : \"Tắt bảo vệ\",\n        khoang_cach: \"—\",\n        che_do_bao_ve: baoVe ? \"Bật\" : \"Tắt\",\n        timestamp_bao_ve: thoiDiem\n    }\n};\n\n// Output 2: Cập nhật trạng thái hiện tại\nconst msgTrangThai = {\n    method: \"PATCH\",\n    url: BASE_URL + \"/trang_thai_hien_tai.json\",\n    payload: {\n        che_do_bao_ve: baoVe ? \"Bật\" : \"Tắt\",\n        timestamp_bao_ve: thoiDiem\n    }\n};\n\nreturn [msgLogBaoVe, msgTrangThai];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 640,
+        "y": 280,
+        "wires": [
+            [
+                "94ce23d3effd8ac7"
+            ],
+            [
+                "94ce23d3effd8ac7"
+            ]
+        ]
+    },
+    {
+        "id": "94ce23d3effd8ac7",
+        "type": "link out",
+        "z": "cc1a9badf7d4b944",
+        "name": "MODE_ON_OFF_TO_WEB",
+        "mode": "link",
+        "links": [],
+        "x": 845,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "mqtt_in_kc_clean",
+        "type": "mqtt in",
+        "z": "tab_hcsr04_data_clean",
+        "name": "Nhận khoảng cách HC-SR04",
+        "topic": "nhom10/cua/khoang-cach",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "broker_clean_01",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 140,
+        "y": 180,
+        "wires": [
+            [
+                "fn_ui_clean",
+                "fn_event_clean"
+            ]
+        ]
+    },
+    {
+        "id": "fn_ui_clean",
+        "type": "function",
+        "z": "tab_hcsr04_data_clean",
+        "name": "Format hiển thị UI",
+        "func": "const kc = Number(msg.payload);\nif (!isNaN(kc) && kc > 0) {\n    msg.payload = kc + \" cm\";\n    return msg;\n}\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 410,
+        "y": 100,
+        "wires": [
+            [
+                "link_out_ui_clean"
+            ]
+        ]
+    },
+    {
+        "id": "link_out_ui_clean",
+        "type": "link out",
+        "z": "tab_hcsr04_data_clean",
+        "name": "DISTANCE_TO_WEB",
+        "mode": "link",
+        "links": [
+            "4ce76a1e065ad1e9"
+        ],
+        "x": 615,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "fn_event_clean",
+        "type": "function",
+        "z": "tab_hcsr04_data_clean",
+        "name": "Bắt sự kiện đứng gần cửa",
+        "func": "const BASE_URL = \"https://vl-smarthouse-default-rtdb.asia-southeast1.firebasedatabase.app\";\nconst kc = Number(msg.payload);\nif (isNaN(kc) || kc <= 0) return null;\n\nconst nguong = Number(global.get(\"nguong\")) || 30;\nconst baoVe = Boolean(global.get(\"cheDoBaoVe\"));\nconst tsBaoVe = global.get(\"timestampBaoVe\") || \"Chưa bật/tắt\";\nconst daPhatHien = Boolean(global.get(\"daPhatHienTruocCua\"));\n\nif (kc < nguong) {\n    if (daPhatHien) {\n        node.status({ fill: \"yellow\", shape: \"dot\", text: \"Đang đứng gần (\" + kc + \"cm < \" + nguong + \"cm)\" });\n        return null;\n    }\n\n    global.set(\"daPhatHienTruocCua\", true);\n\n    const now = new Date();\n    const thoiDiem = now.toLocaleString(\"vi-VN\");\n    const thang = now.getFullYear() + \"-\" + String(now.getMonth() + 1).padStart(2, \"0\");\n    const ngay = thang + \"-\" + String(now.getDate()).padStart(2, \"0\");\n\n    // Bảo vệ ĐANG BẬT -> Chỉ ghi lịch sử cảnh báo, không tính lượt vào\n    if (baoVe) {\n        node.status({ fill: \"red\", shape: \"dot\", text: \"Cảnh báo (Bảo vệ BẬT): \" + kc + \"cm\" });\n        return [{\n            method: \"POST\",\n            url: BASE_URL + \"/lich_su_su_kien.json\",\n            payload: {\n                thoi_diem: thoiDiem,\n                ngay: ngay,\n                thang: thang,\n                su_kien: \"Phát hiện vật thể trước cửa (Cảnh báo)\",\n                khoang_cach: kc + \" cm\",\n                nguong: nguong + \" cm\",\n                che_do_bao_ve: \"Bật\",\n                timestamp_bao_ve: tsBaoVe,\n                luot_vao_den_hien_tai: \"Không tính (Đang bảo vệ)\"\n            }\n        }, null];\n    }\n\n    // Bảo vệ ĐANG TẮT -> Đọc lượt vào hôm nay để cộng dồn +1\n    node.status({ fill: \"blue\", shape: \"dot\", text: \"Ghi lượt vào: \" + kc + \"cm\" });\n    return [null, {\n        method: \"GET\",\n        url: BASE_URL + \"/thong_ke_ngay/\" + ngay + \"/so_luot_vao.json\",\n        suKienInfo: {\n            thoi_diem: thoiDiem,\n            ngay: ngay,\n            thang: thang,\n            khoang_cach: kc + \" cm\",\n            nguong: nguong + \" cm\",\n            timestamp_bao_ve: tsBaoVe\n        }\n    }];\n}\n\n// Vùng trước cửa trống (kc >= nguong) -> Mở khóa đón lượt tiếp theo\nif (daPhatHien) {\n    global.set(\"daPhatHienTruocCua\", false);\n}\nnode.status({ fill: \"green\", shape: \"ring\", text: \"Trống | Ngưỡng: \" + nguong + \"cm\" });\nreturn null;",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "global.set(\"daPhatHienTruocCua\", false);\nif (!global.get(\"nguong\")) global.set(\"nguong\", 30);",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 180,
+        "wires": [
+            [
+                "http_fb_clean"
+            ],
+            [
+                "http_get_count_clean"
+            ]
+        ]
+    },
+    {
+        "id": "http_get_count_clean",
+        "type": "http request",
+        "z": "tab_hcsr04_data_clean",
+        "name": "Đọc lượt vào trong ngày",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 430,
+        "y": 260,
+        "wires": [
+            [
+                "fn_save_both_clean"
+            ]
+        ]
+    },
+    {
+        "id": "fn_save_both_clean",
+        "type": "function",
+        "z": "tab_hcsr04_data_clean",
+        "name": "Ghi lịch sử + Cập nhật thống kê ngày",
+        "func": "const BASE_URL = \"https://vl-smarthouse-default-rtdb.asia-southeast1.firebasedatabase.app\";\nconst soLuotCu = Number(msg.payload) || 0;\nconst soLuotMoi = soLuotCu + 1;\nconst info = msg.suKienInfo;\n\nconst msgLichSu = {\n    method: \"POST\",\n    url: BASE_URL + \"/lich_su_su_kien.json\",\n    payload: {\n        thoi_diem: info.thoi_diem,\n        ngay: info.ngay,\n        thang: info.thang,\n        su_kien: \"Phát hiện người vào cửa\",\n        khoang_cach: info.khoang_cach,\n        nguong: info.nguong,\n        che_do_bao_ve: \"Tắt\",\n        timestamp_bao_ve: info.timestamp_bao_ve,\n        luot_vao_den_hien_tai: soLuotMoi\n    }\n};\n\nconst msgThongKe = {\n    method: \"PUT\",\n    url: BASE_URL + \"/thong_ke_ngay/\" + info.ngay + \".json\",\n    payload: {\n        ngay: info.ngay,\n        thang: info.thang,\n        so_luot_vao: soLuotMoi\n    }\n};\n\nreturn [msgLichSu, msgThongKe];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 720,
+        "y": 260,
+        "wires": [
+            [
+                "http_fb_clean"
+            ],
+            [
+                "http_fb_clean"
+            ]
+        ]
+    },
+    {
+        "id": "http_fb_clean",
+        "type": "http request",
+        "z": "tab_hcsr04_data_clean",
+        "name": "Ghi dữ liệu lên Firebase",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1030,
+        "y": 180,
+        "wires": [
+            [
+                "dbg_fb_clean"
+            ]
+        ]
+    },
+    {
+        "id": "link_in_baove_clean",
+        "type": "link in",
+        "z": "tab_hcsr04_data_clean",
+        "name": "NHAN_LOG_BAO_VE",
+        "links": [
+            "94ce23d3effd8ac7"
+        ],
+        "x": 755,
+        "y": 140,
+        "wires": [
+            [
+                "http_fb_clean"
+            ]
+        ]
+    },
+    {
+        "id": "dbg_fb_clean",
+        "type": "debug",
+        "z": "tab_hcsr04_data_clean",
+        "name": "Log phản hồi Firebase",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1280,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "mqtt_in_nguong_clean",
+        "type": "mqtt in",
+        "z": "tab_hcsr04_data_clean",
+        "name": "Nhận ngưỡng từ biến trở",
+        "topic": "nhom10/cua/nguong",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "broker_clean_01",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 130,
+        "y": 360,
+        "wires": [
+            [
+                "fn_nguong_clean"
+            ]
+        ]
+    },
+    {
+        "id": "fn_nguong_clean",
+        "type": "function",
+        "z": "tab_hcsr04_data_clean",
+        "name": "Cập nhật ngưỡng khoảng cách",
+        "func": "const val = Number(msg.payload);\nif (!isNaN(val) && val > 0) {\n    global.set(\"nguong\", val);\n    node.status({ fill: \"blue\", shape: \"dot\", text: \"Ngưỡng: \" + val + \" cm\" });\n}\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 450,
+        "y": 360,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "inj_auto_refresh_v2",
+        "type": "inject",
+        "z": "tab_req5_dashboard_v2",
+        "name": "Tự động tải mỗi 10s",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "10",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "0.5",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 140,
+        "y": 160,
+        "wires": [
+            [
+                "http_get_thongke_v2",
+                "http_get_lichsu_v2"
+            ]
+        ]
+    },
+    {
+        "id": "btn_manual_refresh_v2",
+        "type": "ui-button",
+        "z": "tab_req5_dashboard_v2",
+        "group": "ui_grp_bieudo_v2",
+        "name": "Nút làm mới dữ liệu",
+        "label": "Làm mới dữ liệu",
+        "order": 1,
+        "width": "4",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "refresh",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "date",
+        "topic": "refresh",
+        "topicType": "str",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 140,
+        "y": 240,
+        "wires": [
+            [
+                "http_get_thongke_v2",
+                "http_get_lichsu_v2"
+            ]
+        ]
+    },
+    {
+        "id": "http_get_thongke_v2",
+        "type": "http request",
+        "z": "tab_req5_dashboard_v2",
+        "name": "Đọc thống kê ngày (Firebase)",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://vl-smarthouse-default-rtdb.asia-southeast1.firebasedatabase.app/thong_ke_ngay.json",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 420,
+        "y": 140,
+        "wires": [
+            [
+                "fn_format_chart_v2"
+            ]
+        ]
+    },
+    {
+        "id": "fn_format_chart_v2",
+        "type": "function",
+        "z": "tab_req5_dashboard_v2",
+        "name": "Chuyển đổi dữ liệu biểu đồ cột",
+        "func": "const raw = msg.payload;\n\nif (!raw || typeof raw !== \"object\") {\n    msg.payload = [{ ngay: \"Chưa có dữ liệu\", so_luot_vao: 0 }];\n    node.status({ fill: \"yellow\", shape: \"ring\", text: \"Chưa có dữ liệu ngày\" });\n    return msg;\n}\n\nconst ngayList = Object.keys(raw).sort();\nconst chartData = ngayList.map(ngay => ({\n    ngay: ngay,\n    so_luot_vao: Number(raw[ngay].so_luot_vao) || 0\n}));\n\nmsg.payload = chartData;\nnode.status({ fill: \"green\", shape: \"dot\", text: \"Đã tải \" + chartData.length + \" ngày\" });\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 700,
+        "y": 140,
+        "wires": [
+            [
+                "ui_chart_ngay_v2"
+            ]
+        ]
+    },
+    {
+        "id": "ui_chart_ngay_v2",
+        "type": "ui-chart",
+        "z": "tab_req5_dashboard_v2",
+        "group": "ui_grp_bieudo_v2",
+        "name": "Biểu đồ lượt vào theo ngày",
+        "label": "Thống kê số lượt vào cửa theo ngày",
+        "order": 2,
+        "chartType": "bar",
+        "category": "Số lượt vào cửa",
+        "categoryType": "str",
+        "xAxisLabel": "Ngày",
+        "xAxisProperty": "ngay",
+        "xAxisPropertyType": "property",
+        "xAxisType": "category",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "Số lượt vào",
+        "yAxisProperty": "so_luot_vao",
+        "yAxisPropertyType": "property",
+        "ymin": "0",
+        "ymax": "",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": false,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#2563eb",
+            "#10b981",
+            "#f59e0b",
+            "#ef4444",
+            "#8b5cf6",
+            "#06b6d4",
+            "#ec4899",
+            "#64748b",
+            "#14b8a6"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "12",
+        "height": "6",
+        "className": "",
+        "x": 980,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "http_get_lichsu_v2",
+        "type": "http request",
+        "z": "tab_req5_dashboard_v2",
+        "name": "Đọc lịch sử sự kiện (Firebase)",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://vl-smarthouse-default-rtdb.asia-southeast1.firebasedatabase.app/lich_su_su_kien.json",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 420,
+        "y": 260,
+        "wires": [
+            [
+                "fn_format_table_v2"
+            ]
+        ]
+    },
+    {
+        "id": "fn_format_table_v2",
+        "type": "function",
+        "z": "tab_req5_dashboard_v2",
+        "name": "Lọc & sắp xếp 30 sự kiện mới nhất",
+        "func": "const raw = msg.payload;\n\nif (!raw || typeof raw !== \"object\") {\n    msg.payload = [];\n    node.status({ fill: \"yellow\", shape: \"ring\", text: \"Lịch sử trống\" });\n    return msg;\n}\n\nconst keys = Object.keys(raw).sort().reverse().slice(0, 30);\nconst rows = keys.map(k => {\n    const item = raw[k] || {};\n    return {\n        thoi_diem: item.thoi_diem || \"--\",\n        su_kien: item.su_kien || \"--\",\n        khoang_cach: item.khoang_cach || \"--\",\n        nguong: item.nguong || \"--\",\n        che_do_bao_ve: item.che_do_bao_ve || \"--\",\n        luot_vao_den_hien_tai: item.luot_vao_den_hien_tai !== undefined ? item.luot_vao_den_hien_tai : \"--\"\n    };\n});\n\nmsg.payload = rows;\nnode.status({ fill: \"green\", shape: \"dot\", text: \"Hiển thị \" + rows.length + \" sự kiện\" });\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 710,
+        "y": 260,
+        "wires": [
+            [
+                "ui_tpl_lichsu_v2"
+            ]
+        ]
+    },
+    {
+        "id": "ui_tpl_lichsu_v2",
+        "type": "ui-template",
+        "z": "tab_req5_dashboard_v2",
+        "group": "ui_grp_lichsu_v2",
+        "page": "",
+        "ui": "",
+        "name": "Bảng lịch sử sự kiện",
+        "order": 1,
+        "width": "12",
+        "height": "8",
+        "head": "",
+        "format": "<template>\n  <div style=\"max-height: 380px; overflow-y: auto; font-family: sans-serif;\">\n    <table style=\"width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;\">\n      <thead>\n        <tr style=\"background-color: #1e293b; color: #ffffff; position: sticky; top: 0;\">\n          <th style=\"padding: 8px; border-bottom: 1px solid #334155;\">Thời điểm</th>\n          <th style=\"padding: 8px; border-bottom: 1px solid #334155;\">Sự kiện</th>\n          <th style=\"padding: 8px; border-bottom: 1px solid #334155;\">Khoảng cách</th>\n          <th style=\"padding: 8px; border-bottom: 1px solid #334155;\">Ngưỡng</th>\n          <th style=\"padding: 8px; border-bottom: 1px solid #334155;\">Bảo vệ</th>\n          <th style=\"padding: 8px; border-bottom: 1px solid #334155;\">Lượt vào</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr v-if=\"!msg?.payload || msg.payload.length === 0\">\n          <td colspan=\"6\" style=\"padding: 12px; text-align: center; color: #94a3b8;\">Chưa có dữ liệu lịch sử trên Firebase</td>\n        </tr>\n        <tr v-for=\"(row, idx) in msg.payload\" :key=\"idx\" style=\"border-bottom: 1px solid #334155;\">\n          <td style=\"padding: 8px;\">{{ row.thoi_diem }}</td>\n          <td style=\"padding: 8px;\">{{ row.su_kien }}</td>\n          <td style=\"padding: 8px;\">{{ row.khoang_cach }}</td>\n          <td style=\"padding: 8px;\">{{ row.nguong }}</td>\n          <td style=\"padding: 8px; font-weight: bold;\" :style=\"{ color: row.che_do_bao_ve === 'Bật' ? '#ef4444' : '#22c55e' }\">{{ row.che_do_bao_ve }}</td>\n          <td style=\"padding: 8px; font-weight: bold;\">{{ row.luot_vao_den_hien_tai }}</td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n</template>",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 980,
+        "y": 260,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "mqtt_in_kc_ps06",
+        "type": "mqtt in",
+        "z": "tab_req6_pushsafer",
+        "name": "Nhận khoảng cách HC-SR04",
+        "topic": "nhom10/cua/khoang-cach",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "broker_ps_06",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 140,
+        "wires": [
+            [
+                "fn_pushsafer_logic_06"
+            ]
+        ]
+    },
+    {
+        "id": "mqtt_in_door_ps06",
+        "type": "mqtt in",
+        "z": "tab_req6_pushsafer",
+        "name": "Nhận trạng thái cửa (nếu có)",
+        "topic": "nhom10/cua/trang-thai",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "broker_ps_06",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 220,
+        "wires": [
+            [
+                "fn_pushsafer_logic_06"
+            ]
+        ]
+    },
+    {
+        "id": "btn_test_ps06",
+        "type": "ui-button",
+        "z": "tab_req6_pushsafer",
+        "group": "ui_grp_pushsafer_06",
+        "name": "Nút gửi thử Pushsafer",
+        "label": "Gửi thử cảnh báo Pushsafer",
+        "order": 2,
+        "width": "6",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "bell-ring",
+        "iconPosition": "left",
+        "payload": "TEST_PUSHSAFER",
+        "payloadType": "str",
+        "topic": "TEST_PUSHSAFER",
+        "topicType": "str",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "x": 150,
+        "y": 300,
+        "wires": [
+            [
+                "fn_pushsafer_logic_06"
+            ]
+        ]
+    },
+    {
+        "id": "fn_pushsafer_logic_06",
+        "type": "function",
+        "z": "tab_req6_pushsafer",
+        "name": "Kiểm tra điều kiện & Gửi Pushsafer",
+        "func": "// ================== DÁN PRIVATE KEY PUSHSAFER VÀO ĐÂY ==================\nconst PRIVATE_KEY = \"DAN_PRIVATE_KEY_PUSHSAFER_VAO_DAY\";\n// =======================================================================\n\nconst BASE_FB  = \"https://vl-smarthouse-default-rtdb.asia-southeast1.firebasedatabase.app\";\nconst baoVe    = Boolean(global.get(\"cheDoBaoVe\"));\nconst nguong   = Number(global.get(\"nguong\")) || 30;\nconst now      = Date.now();\nconst thoiDiem = new Date().toLocaleString(\"vi-VN\");\n\nfunction taoGoiTinPushsafer(tieuDe, noiDung) {\n    // d=a: gửi tất cả thiết bị đã đăng nhập | s=28: chuông báo động | v=3: rung mạnh | i=5: icon cảnh báo\n    const formBody =\n        \"k=\" + encodeURIComponent(PRIVATE_KEY) +\n        \"&d=a\" +\n        \"&t=\" + encodeURIComponent(tieuDe) +\n        \"&m=\" + encodeURIComponent(noiDung) +\n        \"&s=28\" +\n        \"&v=3\" +\n        \"&i=5\" +\n        \"&c=\" + encodeURIComponent(\"#FF0000\");\n\n    return {\n        method: \"POST\",\n        url: \"https://www.pushsafer.com/api\",\n        headers: { \"Content-Type\": \"application/x-www-form-urlencoded\" },\n        payload: formBody\n    };\n}\n\n// 1. Nút bấm gửi thử từ giao diện Web\nif (msg.topic === \"TEST_PUSHSAFER\" || msg.payload === \"TEST_PUSHSAFER\") {\n    node.status({ fill: \"blue\", shape: \"dot\", text: \"Đang gửi tin test Pushsafer...\" });\n    return [\n        taoGoiTinPushsafer(\n            \"[TEST] Giám sát cửa Nhóm 10\",\n            \"Kết nối Pushsafer thành công! Bảo vệ: \" + (baoVe ? \"ĐANG BẬT\" : \"Đang tắt\") + \" (\" + thoiDiem + \")\"\n        ),\n        null\n    ];\n}\n\n// 2. Trường hợp cửa mở khi chế độ bảo vệ đang BẬT\nif (msg.topic === \"nhom10/cua/trang-thai\") {\n    const st = String(msg.payload).trim().toUpperCase();\n    if (baoVe && (st === \"OPEN\" || st === \"MO\" || st === \"1\")) {\n        node.status({ fill: \"red\", shape: \"dot\", text: \"CẢNH BÁO: Cửa mở lúc bảo vệ BẬT!\" });\n        return [\n            taoGoiTinPushsafer(\n                \"CẢNH BÁO CỬA MỞ TRÁI PHÉP!\",\n                \"Cửa chuyển từ ĐÓNG sang MỞ khi chế độ bảo vệ đang BẬT lúc \" + thoiDiem\n            ),\n            null\n        ];\n    }\n    return null;\n}\n\n// 3. Trường hợp cảm biến HC-SR04 phát hiện người đứng trước cửa quá 5 giây\nconst kc = Number(msg.payload);\nif (isNaN(kc) || kc <= 0) return null;\n\nif (!baoVe) {\n    context.set(\"startTime\", null);\n    context.set(\"alertSent\", false);\n    node.status({ fill: \"grey\", shape: \"ring\", text: \"Bảo vệ TẮT (Không cảnh báo)\" });\n    return null;\n}\n\nif (kc < nguong) {\n    let startTime = context.get(\"startTime\");\n    if (!startTime) {\n        startTime = now;\n        context.set(\"startTime\", startTime);\n    }\n    const elapsed = (now - startTime) / 1000;\n    const daGui = Boolean(context.get(\"alertSent\"));\n\n    if (elapsed >= 5.0 && !daGui) {\n        context.set(\"alertSent\", true);\n        node.status({ fill: \"red\", shape: \"dot\", text: \"ĐÃ GỬI PUSHSAFER (>5s)!\" });\n\n        const msgPush = taoGoiTinPushsafer(\n            \"CẢNH BÁO AN NINH TRƯỚC CỬA!\",\n            \"Phát hiện người đứng trước cửa quá 5 giây! Khoảng cách: \" + kc + \" cm (Ngưỡng: \" + nguong + \" cm) lúc \" + thoiDiem\n        );\n\n        const dObj  = new Date();\n        const thang = dObj.getFullYear() + \"-\" + String(dObj.getMonth() + 1).padStart(2, \"0\");\n        const ngay  = thang + \"-\" + String(dObj.getDate()).padStart(2, \"0\");\n\n        const logFirebase = {\n            method: \"POST\",\n            url: BASE_FB + \"/lich_su_su_kien.json\",\n            payload: {\n                thoi_diem: thoiDiem,\n                ngay: ngay,\n                thang: thang,\n                su_kien: \"Cảnh báo Pushsafer: Đứng trước cửa quá 5s\",\n                khoang_cach: kc + \" cm\",\n                nguong: nguong + \" cm\",\n                che_do_bao_ve: \"Bật\",\n                timestamp_bao_ve: global.get(\"timestampBaoVe\") || \"Đang bật\",\n                luot_vao_den_hien_tai: \"Cảnh báo an ninh\"\n            }\n        };\n\n        return [msgPush, logFirebase];\n    }\n\n    if (!daGui) {\n        node.status({ fill: \"yellow\", shape: \"dot\", text: \"Đang đếm: \" + elapsed.toFixed(1) + \"s / 5.0s\" });\n    }\n    return null;\n}\n\n// Khoảng cách >= ngưỡng -> Reset bộ đếm\ncontext.set(\"startTime\", null);\ncontext.set(\"alertSent\", false);\nnode.status({ fill: \"green\", shape: \"dot\", text: \"Bảo vệ BẬT | An toàn (\" + kc + \"cm)\" });\nreturn null;",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "context.set(\"startTime\", null);\ncontext.set(\"alertSent\", false);",
+        "finalize": "",
+        "libs": [],
+        "x": 490,
+        "y": 220,
+        "wires": [
+            [
+                "http_send_pushsafer_06"
+            ],
+            [
+                "http_log_fb_ps06"
+            ]
+        ]
+    },
+    {
+        "id": "http_send_pushsafer_06",
+        "type": "http request",
+        "z": "tab_req6_pushsafer",
+        "name": "Gửi API Pushsafer",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 800,
+        "y": 180,
+        "wires": [
+            [
+                "dbg_pushsafer_06"
+            ]
+        ]
+    },
+    {
+        "id": "http_log_fb_ps06",
+        "type": "http request",
+        "z": "tab_req6_pushsafer",
+        "name": "Ghi log cảnh báo lên Firebase",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 830,
+        "y": 260,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "dbg_pushsafer_06",
+        "type": "debug",
+        "z": "tab_req6_pushsafer",
+        "name": "Phản hồi Pushsafer",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1040,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "ui_tpl_ps_info_06",
+        "type": "ui-template",
+        "z": "tab_req6_pushsafer",
+        "group": "ui_grp_pushsafer_06",
+        "page": "",
+        "ui": "",
+        "name": "Thông tin điều kiện Pushsafer",
+        "order": 1,
+        "width": "12",
+        "height": "3",
+        "head": "",
+        "format": "<template>\n  <div style=\"padding: 8px 4px; font-family: sans-serif; font-size: 14px; line-height: 1.6;\">\n    <div style=\"font-weight: bold; margin-bottom: 4px;\">Điều kiện kích hoạt thông báo nhanh qua Pushsafer (ID 9):</div>\n    <ul style=\"margin: 0; padding-left: 20px;\">\n      <li>Chế độ bảo vệ <b>ĐANG BẬT</b> và phát hiện người đứng trước cửa liên tục <b>quá 5 giây</b>.</li>\n      <li>Chế độ bảo vệ <b>ĐANG BẬT</b> và cửa chuyển trạng thái từ <b>Đóng sang Mở</b>.</li>\n    </ul>\n  </div>\n</template>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 160,
+        "y": 380,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c48bbfc38355fd6f",
+        "type": "ui-text-input",
+        "z": "04b9d2f3597e79f8",
+        "group": "0db051598885ebc9",
+        "name": "Hỏi về hệ thống cửa (Chatbot AI)",
+        "label": "text",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "topic": "topic",
+        "topicType": "msg",
+        "mode": "text",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": true,
+        "sendOnDelay": false,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "sendOnClear": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "x": 380,
+        "y": 300,
+        "wires": [
+            [
+                "109f98acae202d9c",
+                "411941a105b0cc03"
+            ]
+        ]
+    },
+    {
+        "id": "276f48046fa95b9a",
+        "type": "ui-markdown",
+        "z": "04b9d2f3597e79f8",
+        "group": "0db051598885ebc9",
+        "name": "",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "content": "\n{{ msg.payload }}\n",
+        "className": "",
+        "x": 370,
+        "y": 900,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "109f98acae202d9c",
+        "type": "function",
+        "z": "04b9d2f3597e79f8",
+        "name": "1. Lưu câu hỏi",
+        "func": "flow.set(\"user_question\", msg.payload);\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 160,
+        "y": 400,
+        "wires": [
+            [
+                "8f115c9819c9b69f"
+            ]
+        ]
+    },
+    {
+        "id": "8f115c9819c9b69f",
+        "type": "http request",
+        "z": "04b9d2f3597e79f8",
+        "name": "2. Đọc lịch sử firebase",
+        "method": "GET",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "https://vl-smarthouse-default-rtdb.asia-southeast1.firebasedatabase.app/.json?auth=L8gB6dVoSWMIDk5LeWtJofWLcuzQHniXgukOjWUG",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 220,
+        "y": 520,
+        "wires": [
+            [
+                "b811d07ff5714b2c"
+            ]
+        ]
+    },
+    {
+        "id": "b811d07ff5714b2c",
+        "type": "function",
+        "z": "04b9d2f3597e79f8",
+        "name": "3. Tạo prompt  và Template",
+        "func": "const question    = (flow.get(\"user_question\") || \"\").trim();\nconst threshold   = flow.get(\"door_threshold\") ?? 5;\nconst distance    = flow.get(\"current_distance\") ?? \"chưa có số đo\";\nconst protectMode = flow.get(\"protect_mode\") ? \"ĐANG BẬT (LED xanh sáng, cửa khóa)\" : \"ĐANG TẮT (Chế độ bình thường)\";\nconst doorStatus  = flow.get(\"door_status\") || \"Đang đóng\";\n\nconst historyData = msg.payload || {};\nconst historyJson = JSON.stringify(historyData);\n\nconst systemPrompt = `Bạn là Trợ lý AI chuyên trách của Hệ thống Giám sát Cửa Thông Minh (Nhóm 10).\nNhiệm vụ của bạn là phân loại câu hỏi của người dùng và trả lời BẮT BUỘC theo đúng 1 trong 5 Template Markdown dưới đây. Tuyệt đối không viết thêm lời giải thích ngoài khuôn mẫu.\n\n=== DỮ LIỆU THỰC TẾ HIỆN TẠI ===\n- Trạng thái cửa: ${doorStatus}\n- Chế độ bảo vệ: ${protectMode}\n- Khoảng cách siêu âm HC-SR04 hiện tại: ${distance} cm\n- Ngưỡng khoảng cách biến trở: ${threshold} cm\n- Lịch sử sự kiện gần nhất (Firebase): ${historyJson}\n\n=== QUY TẮC CHỌN TEMPLATE ===\n\n1. Nếu câu hỏi KHÔNG liên quan đến hệ thống cửa thông minh, cảm biến, lịch sử ra vào hoặc cách sử dụng hệ thống (ví dụ: chào hỏi xã giao, thời tiết, nấu ăn, toán học, lập trình ngoài lề, tin tức...):\nTrả lời đúng nguyên văn mẫu sau:\n**Trợ lý Hệ thống Giám sát Cửa (Nhóm 10):**\nXin lỗi, câu hỏi này nằm ngoài phạm vi hỗ trợ của hệ thống giám sát cửa thông minh.\n- **Tôi có thể hỗ trợ bạn kiểm tra:**\n  1. Trạng thái đóng/mở cửa, chế độ bảo vệ và ngưỡng khoảng cách hiện tại.\n  2. Thời điểm mở cửa hoặc phát hiện người đứng trước cửa gần nhất.\n  3. Thống kê lượt ra vào và các ngày có tần suất cao bất thường.\n\n2. Nếu hỏi về TRẠNG THÁI HIỆN TẠI (cửa đóng/mở, chế độ bảo vệ, khoảng cách, ngưỡng biến trở):\n**Trạng thái hệ thống hiện tại:**\n- **Cửa:** [Điền trạng thái cửa]\n- **Chế độ bảo vệ:** [Điền trạng thái bảo vệ]\n- **Khoảng cách đo được:** [Điền số đo] cm *(Ngưỡng cài đặt: ${threshold} cm)*\n- **Đánh giá:** [Ghi \"An toàn\" nếu khoảng cách > ngưỡng, ngược lại ghi \"Đang có vật thể trong vùng cảnh báo\"]\n\n3. Nếu hỏi về LỊCH SỬ / SỰ KIỆN GẦN NHẤT (lần mở cửa gần nhất, ai đứng trước cửa, lúc nào bật/tắt bảo vệ):\n**Tra cứu sự kiện gần nhất:**\n- **Loại sự kiện:** [Tên sự kiện tìm thấy trong lịch sử, nếu trống ghi \"Chưa có dữ liệu\"]\n- **Thời điểm:** [Thời gian ghi nhận, nếu trống ghi \"—\"]\n- **Chi tiết:** [Khoảng cách và trạng thái bảo vệ tại thời điểm đó]\n\n4. Nếu hỏi về THỐNG KÊ / BẤT THƯỜNG (số lượt trong ngày/tháng, ngày cao bất thường):\n**Thống kê giám sát cửa:**\n- **Tổng số lượt ghi nhận:** [Đếm số lượt phù hợp từ dữ liệu lịch sử]\n- **Tình trạng bất thường:** [Nêu ngày có tần suất cao bất thường nếu có trong dữ liệu, ngược lại ghi \"Chưa phát hiện bất thường\"]\n- **Ghi chú:** [Tóm tắt ngắn 1 câu]\n\n5. Nếu hỏi về CÁCH HOẠT ĐỘNG / HƯỚNG DẪN SỬ DỤNG hệ thống:\n**Hướng dẫn vận hành hệ thống:**\n- **Chế độ bình thường:** Phát hiện vật thể gần <= ngưỡng liên tục 1s -> mở cửa và hiện Welcome.\n- **Chế độ bảo vệ:** Khóa cửa, bật LED xanh; vật thể đứng gần quá 5s -> hú còi báo động và gửi cảnh báo Telegram.\n- **Biến trở:** Xoay để thay đổi ngưỡng khoảng cách phát hiện (5–50 cm).\n\n=== CÂU HỎI CỦA NGƯỜI DÙNG ===\n\"${question}\"`;\n\nmsg.headers = {\n    \"Content-Type\": \"application/json\"\n};\n\nmsg.payload = {\n    \"contents\": [\n        {\n            \"parts\": [\n                { \"text\": systemPrompt }\n            ]\n        }\n    ],\n    \"generationConfig\": {\n        \"temperature\": 0.1\n    }\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 200,
+        "y": 620,
+        "wires": [
+            [
+                "4a16eacf49b5b4fa"
+            ]
+        ]
+    },
+    {
+        "id": "4a16eacf49b5b4fa",
+        "type": "http request",
+        "z": "04b9d2f3597e79f8",
+        "name": "4. Gọi Gemini API",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=AIzaSyD2pvs1BGuspESD8oihHfjLQk60bOxKIGE",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 210,
+        "y": 700,
+        "wires": [
+            [
+                "3f397f61287ca29b"
+            ]
+        ]
+    },
+    {
+        "id": "3f397f61287ca29b",
+        "type": "function",
+        "z": "04b9d2f3597e79f8",
+        "name": "5. Xuất câu trả lời",
+        "func": "try {\n    msg.payload = msg.payload.candidates[0].content.parts[0].text;\n} catch (err) {\n    msg.payload = \"Chi tiết lỗi (\" + msg.statusCode + \"): \" + JSON.stringify(msg.payload);\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 250,
+        "y": 780,
+        "wires": [
+            [
+                "276f48046fa95b9a",
+                "a832c6429b083642"
+            ]
+        ]
+    },
+    {
+        "id": "a832c6429b083642",
+        "type": "debug",
+        "z": "04b9d2f3597e79f8",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 160,
+        "y": 960,
+        "wires": []
+    },
+    {
+        "id": "411941a105b0cc03",
+        "type": "debug",
+        "z": "04b9d2f3597e79f8",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 400,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "38f58a0a3ed57d03",
+        "type": "mqtt in",
+        "z": "303da54b188a9323",
+        "name": "Ngưỡng nhận biến trở",
+        "topic": "nhom10/cua/nguong",
+        "qos": "2",
+        "datatype": "auto",
+        "broker": "138fb718abe1d4cf",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 200,
+        "y": 120,
+        "wires": [
+            [
+                "1c3812b3574967e8"
+            ]
+        ]
+    },
+    {
+        "id": "1c3812b3574967e8",
+        "type": "json",
+        "z": "303da54b188a9323",
+        "name": "",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 310,
+        "y": 200,
+        "wires": [
+            [
+                "89db42ae3b6e9721"
+            ]
+        ]
+    },
+    {
+        "id": "89db42ae3b6e9721",
+        "type": "function",
+        "z": "303da54b188a9323",
+        "name": "Xử lý ngưỡng",
+        "func": "// Lấy giá trị ngưỡng (cm) từ gói tin ESP32 gửi lên\nlet nguong = Number(msg.payload.threshold);\n\n// Lưu lại vào biến toàn cục của Flow để so sánh với HC-SR04 và cho Chatbot đọc\nflow.set(\"door_threshold\", nguong);\n\n// Đưa số đo ra msg.payload để hiển thị lên giao diện Dashboard\nmsg.payload = nguong;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 220,
+        "y": 320,
+        "wires": [
+            [
+                "dc326e700da41e4a"
+            ]
+        ]
+    },
+    {
+        "id": "dc326e700da41e4a",
+        "type": "ui-gauge",
+        "z": "303da54b188a9323",
+        "name": "",
+        "group": "84daf266fedf6751",
+        "order": 1,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Ngưỡng phát hiện vật thể",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "cm",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "5",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "25",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "40",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": "5",
+        "max": "50",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 390,
+        "y": 420,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "247a1d970cd9f77a",
+        "type": "ui-template",
+        "z": "fbf5a9767fe79392",
+        "group": "514fb9d580306316",
+        "page": "",
+        "ui": "",
+        "name": "Giao diện Đăng nhập & Đăng ký",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n  <div class=\"auth-wrapper\">\n    <section v-if=\"currentUser\" class=\"auth-card auth-logged\">\n      <p class=\"auth-id\">ID 11 · Quản lý tài khoản</p>\n      <h3>Xin chào, {{ currentUser }}!</h3>\n      <p class=\"auth-desc\">Đăng nhập thành công. Bạn có thể sang trang <strong>Quản lý cửa</strong>.</p>\n      <button type=\"button\" class=\"auth-btn auth-btn-logout\" @click=\"handleLogout\">Đăng xuất</button>\n    </section>\n\n    <div v-else class=\"auth-grid\">\n      <section class=\"auth-card\">\n        <h3>Đăng nhập</h3>\n        <p class=\"auth-id\">ID 11 · Xác thực tài khoản</p>\n        <form @submit.prevent=\"handleLogin\">\n          <label class=\"auth-label\">Tên đăng nhập</label>\n          <input v-model=\"loginUser\" type=\"text\" class=\"auth-input\" placeholder=\"Nhập tên đăng nhập\" required />\n          <label class=\"auth-label\">Mật khẩu</label>\n          <input v-model=\"loginPass\" type=\"password\" class=\"auth-input\" placeholder=\"Nhập mật khẩu\" required />\n          <button type=\"submit\" class=\"auth-btn\" :disabled=\"loading\">Đăng nhập</button>\n        </form>\n      </section>\n\n      <section class=\"auth-card\">\n        <h3>Đăng ký tài khoản</h3>\n        <p class=\"auth-id\">ID 11 · Lưu trên Firebase</p>\n        <form @submit.prevent=\"handleRegister\">\n          <label class=\"auth-label\">Tên đăng nhập</label>\n          <input v-model=\"regUser\" type=\"text\" class=\"auth-input\" placeholder=\"Nhập tên đăng nhập mới\" required />\n          <label class=\"auth-label\">Mật khẩu</label>\n          <input v-model=\"regPass\" type=\"password\" class=\"auth-input\" placeholder=\"Nhập mật khẩu\" required />\n          <button type=\"submit\" class=\"auth-btn\" :disabled=\"loading\">Đăng ký</button>\n        </form>\n      </section>\n    </div>\n\n    <div v-if=\"statusMsg\" :class=\"['auth-alert', 'auth-alert-' + statusType]\">{{ statusMsg }}</div>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return {\n      loginUser: '', loginPass: '', regUser: '', regPass: '',\n      currentUser: null, loading: false, statusMsg: '', statusType: 'info'\n    }\n  },\n  watch: {\n    msg(newMsg) {\n      if (!newMsg || !newMsg.payload || newMsg.payload.type !== 'auth_result') return;\n      const res = newMsg.payload;\n      this.loading = false;\n      this.statusMsg = res.message;\n      this.statusType = res.success ? 'success' : 'error';\n      if (res.action === 'login' && res.success) {\n        this.currentUser = res.username;\n        this.loginPass = '';\n      } else if (res.action === 'register' && res.success) {\n        this.regUser = ''; this.regPass = '';\n      } else if (res.action === 'logout') {\n        this.currentUser = null;\n      }\n    }\n  },\n  methods: {\n    handleLogin() {\n      this.loading = true; this.statusMsg = 'Đang kiểm tra...'; this.statusType = 'info';\n      this.send({ action: 'login', payload: { username: this.loginUser.trim(), password: this.loginPass } });\n    },\n    handleRegister() {\n      this.loading = true; this.statusMsg = 'Đang lưu lên Firebase...'; this.statusType = 'info';\n      this.send({ action: 'register', payload: { username: this.regUser.trim(), password: this.regPass } });\n    },\n    handleLogout() {\n      this.currentUser = null; this.statusMsg = 'Đã đăng xuất.'; this.statusType = 'info';\n      this.send({ action: 'logout', payload: {} });\n    }\n  }\n}\n</script>\n\n<style>\n.auth-wrapper { width: 100%; max-width: 880px; margin: 0 auto; padding: 8px; box-sizing: border-box; color: #20323e; }\n.auth-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }\n.auth-card { background: #f2f7fa; border: 1px solid #b9c5cb; border-radius: 8px; padding: 20px; box-sizing: border-box; }\n.auth-logged { max-width: 480px; margin: 0 auto; text-align: center; }\n.auth-card h3 { margin: 0; font-size: 18px; }\n.auth-id { margin: 4px 0 14px; font-size: 13px; font-weight: 600; color: #315a74; }\n.auth-desc { margin: 10px 0 18px; font-size: 14px; color: #52636d; }\n.auth-label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 4px; }\n.auth-input { width: 100%; padding: 9px 12px; border: 1px solid #b9c5cb; border-radius: 6px; background: #fff; font-size: 14px; box-sizing: border-box; }\n.auth-btn { width: 100%; margin-top: 16px; padding: 10px 16px; border: none; border-radius: 6px; background: #245574; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }\n.auth-btn:disabled { opacity: 0.6; cursor: not-allowed; }\n.auth-btn-logout { width: auto; background: #b71c1c; padding: 9px 22px; }\n.auth-alert { margin-top: 14px; padding: 10px 14px; border-radius: 6px; font-size: 14px; font-weight: 500; }\n.auth-alert-info { background: #e3f2fd; color: #0d47a1; }\n.auth-alert-success { background: #e8f5e9; color: #1b5e20; }\n.auth-alert-error { background: #ffebee; color: #b71c1c; }\n</style>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 310,
+        "y": 200,
+        "wires": [
+            [
+                "35246628a94c0e3e"
+            ]
+        ]
+    },
+    {
+        "id": "35246628a94c0e3e",
+        "type": "function",
+        "z": "fbf5a9767fe79392",
+        "name": "Cấu hình Firebase & Phân loại",
+        "func": "const FIREBASE_URL = 'https://vl-smarthouse-default-rtdb.asia-southeast1.firebasedatabase.app';\n\nconst action = msg.action;\nif (action === 'logout') {\n    flow.set('currentUser', null);\n    const uiMsg = { payload: { type: 'auth_result', action: 'logout', success: true, message: 'Đã đăng xuất.' } };\n    const bannerMsg = { payload: { username: null } };\n    return [null, null, uiMsg, bannerMsg];\n}\n\nconst username = (msg.payload && msg.payload.username || '').trim();\nconst password = (msg.payload && msg.payload.password || '');\n\nif (!username || !password) {\n    const errMsg = { payload: { type: 'auth_result', action, success: false, message: 'Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.' } };\n    return [null, null, errMsg, null];\n}\n\nif (/[.#$\\[\\]\\/]/.test(username)) {\n    const errMsg = { payload: { type: 'auth_result', action, success: false, message: 'Tên đăng nhập không được chứa ký tự đặc biệt (. # $ [ ] /).' } };\n    return [null, null, errMsg, null];\n}\n\nmsg.firebaseUrl = FIREBASE_URL;\nmsg.authData = { username, password };\nmsg.method = 'GET';\nmsg.url = `${FIREBASE_URL}/users/${encodeURIComponent(username)}.json`;\n\nif (action === 'register') return [msg, null, null, null];\nif (action === 'login') return [null, msg, null, null];\nreturn [null, null, null, null];",
+        "outputs": 4,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 360,
+        "wires": [
+            [
+                "ccbe5c261d2e63d2"
+            ],
+            [
+                "0de9ac199a8d439b"
+            ],
+            [
+                "247a1d970cd9f77a"
+            ],
+            [
+                "7ba06bfabc85fd3b"
+            ]
+        ]
+    },
+    {
+        "id": "ccbe5c261d2e63d2",
+        "type": "http request",
+        "z": "fbf5a9767fe79392",
+        "name": "GET kiểm tra trùng",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 410,
+        "y": 480,
+        "wires": [
+            [
+                "29465b1850aa5a6b"
+            ]
+        ]
+    },
+    {
+        "id": "29465b1850aa5a6b",
+        "type": "function",
+        "z": "fbf5a9767fe79392",
+        "name": "Kiểm tra & Tạo PUT",
+        "func": "if (msg.payload !== null && msg.payload !== undefined) {\n    msg.payload = {\n        type: 'auth_result', action: 'register', success: false,\n        message: `Tên đăng nhập \"${msg.authData.username}\" đã tồn tại!`\n    };\n    return [null, msg];\n}\n\nmsg.method = 'PUT';\nmsg.url = `${msg.firebaseUrl}/users/${encodeURIComponent(msg.authData.username)}.json`;\nmsg.payload = {\n    username: msg.authData.username,\n    password: msg.authData.password,\n    createdAt: new Date().toISOString()\n};\nreturn [msg, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 600,
+        "y": 600,
+        "wires": [
+            [
+                "36b135ecc95c0864"
+            ],
+            [
+                "247a1d970cd9f77a"
+            ]
+        ]
+    },
+    {
+        "id": "36b135ecc95c0864",
+        "type": "http request",
+        "z": "fbf5a9767fe79392",
+        "name": "PUT lưu Firebase",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 450,
+        "y": 720,
+        "wires": [
+            [
+                "d7af6bd5604845fd"
+            ]
+        ]
+    },
+    {
+        "id": "d7af6bd5604845fd",
+        "type": "function",
+        "z": "fbf5a9767fe79392",
+        "name": "Báo đăng ký thành công",
+        "func": "msg.payload = {\n    type: 'auth_result', action: 'register', success: true,\n    message: `Đăng ký tài khoản \"${msg.authData.username}\" thành công! Bạn có thể đăng nhập ngay.`\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 650,
+        "y": 780,
+        "wires": [
+            [
+                "247a1d970cd9f77a"
+            ]
+        ]
+    },
+    {
+        "id": "0de9ac199a8d439b",
+        "type": "http request",
+        "z": "fbf5a9767fe79392",
+        "name": "GET lấy user",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 530,
+        "y": 980,
+        "wires": [
+            [
+                "1885858f0da1e76d"
+            ]
+        ]
+    },
+    {
+        "id": "1885858f0da1e76d",
+        "type": "function",
+        "z": "fbf5a9767fe79392",
+        "name": "Xác thực đăng nhập",
+        "func": "const dbUser = msg.payload;\nconst { username, password } = msg.authData;\n\nif (!dbUser || dbUser.password !== password) {\n    const errMsg = {\n        payload: { type: 'auth_result', action: 'login', success: false, message: 'Sai tên đăng nhập hoặc mật khẩu!' }\n    };\n    return [errMsg, null];\n}\n\nflow.set('currentUser', username);\n\nconst okMsg = {\n    payload: { type: 'auth_result', action: 'login', success: true, username, message: `Đăng nhập thành công! Xin chào ${username}.` }\n};\nconst bannerMsg = { payload: { username } };\nreturn [okMsg, bannerMsg];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 700,
+        "y": 1320,
+        "wires": [
+            [
+                "247a1d970cd9f77a"
+            ],
+            [
+                "7ba06bfabc85fd3b"
+            ]
+        ]
+    },
+    {
+        "id": "7ba06bfabc85fd3b",
+        "type": "ui-template",
+        "z": "fbf5a9767fe79392",
+        "group": "514fb9d580306316",
+        "page": "",
+        "ui": "",
+        "name": "Thanh hiển thị tài khoản",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n  <div class=\"user-bar\">\n    <span v-if=\"username\">Tài khoản đang đăng nhập: <strong>{{ username }}</strong></span>\n    <span v-else class=\"user-bar-warn\">Chưa đăng nhập — vui lòng sang mục Đăng ký / Đăng nhập</span>\n    <button v-if=\"username\" type=\"button\" class=\"user-bar-btn\" @click=\"send({ action: 'logout', payload: {} })\">Đăng xuất</button>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() { return { username: null } },\n  watch: {\n    msg(newMsg) {\n      if (newMsg && newMsg.payload && 'username' in newMsg.payload) {\n        this.username = newMsg.payload.username;\n      }\n    }\n  }\n}\n</script>\n\n<style>\n.user-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: #f2f7fa; border: 1px solid #b9c5cb; border-radius: 6px; color: #20323e; font-size: 14px; }\n.user-bar-warn { color: #b71c1c; font-weight: 500; }\n.user-bar-btn { padding: 5px 12px; border: none; border-radius: 5px; background: #245574; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; }\n</style>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1190,
+        "y": 1120,
+        "wires": [
+            [
+                "35246628a94c0e3e"
+            ]
+        ]
+    },
+    {
+        "id": "1771f663d2905921",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.35.0"
+        }
+    }
+]
