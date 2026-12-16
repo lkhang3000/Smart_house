@@ -1,0 +1,244 @@
+[
+    {
+        "id": "tab_hcsr04_data_clean",
+        "type": "tab",
+        "label": "HC-SR04",
+        "disabled": false,
+        "info": "Yêu cầu #4: Đọc HC-SR04 + biến trở, hiển thị Web và lưu lịch sử sự kiện + thống kê ngày lên Firebase."
+    },
+    {
+        "id": "mqtt_in_kc_clean",
+        "type": "mqtt in",
+        "z": "tab_hcsr04_data_clean",
+        "name": "Nhận khoảng cách HC-SR04",
+        "topic": "nhom10/cua/khoang-cach",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "broker_clean_01",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 140,
+        "y": 180,
+        "wires": [
+            [
+                "fn_ui_clean",
+                "fn_event_clean"
+            ]
+        ]
+    },
+    {
+        "id": "fn_ui_clean",
+        "type": "function",
+        "z": "tab_hcsr04_data_clean",
+        "name": "Format hiển thị UI",
+        "func": "const kc = Number(msg.payload);\nif (!isNaN(kc) && kc > 0) {\n    msg.payload = kc + \" cm\";\n    return msg;\n}\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 410,
+        "y": 100,
+        "wires": [
+            [
+                "link_out_ui_clean"
+            ]
+        ]
+    },
+    {
+        "id": "link_out_ui_clean",
+        "type": "link out",
+        "z": "tab_hcsr04_data_clean",
+        "name": "DISTANCE_TO_WEB",
+        "mode": "link",
+        "links": [
+            "4ce76a1e065ad1e9"
+        ],
+        "x": 615,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "fn_event_clean",
+        "type": "function",
+        "z": "tab_hcsr04_data_clean",
+        "name": "Bắt sự kiện đứng gần cửa",
+        "func": "const BASE_URL = \"https://vl-smarthouse-default-rtdb.asia-southeast1.firebasedatabase.app\";\nconst kc = Number(msg.payload);\nif (isNaN(kc) || kc <= 0) return null;\n\nconst nguong = Number(global.get(\"nguong\")) || 30;\nconst baoVe = Boolean(global.get(\"cheDoBaoVe\"));\nconst tsBaoVe = global.get(\"timestampBaoVe\") || \"Chưa bật/tắt\";\nconst daPhatHien = Boolean(global.get(\"daPhatHienTruocCua\"));\n\nif (kc < nguong) {\n    if (daPhatHien) {\n        node.status({ fill: \"yellow\", shape: \"dot\", text: \"Đang đứng gần (\" + kc + \"cm < \" + nguong + \"cm)\" });\n        return null;\n    }\n\n    global.set(\"daPhatHienTruocCua\", true);\n\n    const now = new Date();\n    const thoiDiem = now.toLocaleString(\"vi-VN\");\n    const thang = now.getFullYear() + \"-\" + String(now.getMonth() + 1).padStart(2, \"0\");\n    const ngay = thang + \"-\" + String(now.getDate()).padStart(2, \"0\");\n\n    // Bảo vệ ĐANG BẬT -> Chỉ ghi lịch sử cảnh báo, không tính lượt vào\n    if (baoVe) {\n        node.status({ fill: \"red\", shape: \"dot\", text: \"Cảnh báo (Bảo vệ BẬT): \" + kc + \"cm\" });\n        return [{\n            method: \"POST\",\n            url: BASE_URL + \"/lich_su_su_kien.json\",\n            payload: {\n                thoi_diem: thoiDiem,\n                ngay: ngay,\n                thang: thang,\n                su_kien: \"Phát hiện vật thể trước cửa (Cảnh báo)\",\n                khoang_cach: kc + \" cm\",\n                nguong: nguong + \" cm\",\n                che_do_bao_ve: \"Bật\",\n                timestamp_bao_ve: tsBaoVe,\n                luot_vao_den_hien_tai: \"Không tính (Đang bảo vệ)\"\n            }\n        }, null];\n    }\n\n    // Bảo vệ ĐANG TẮT -> Đọc lượt vào hôm nay để cộng dồn +1\n    node.status({ fill: \"blue\", shape: \"dot\", text: \"Ghi lượt vào: \" + kc + \"cm\" });\n    return [null, {\n        method: \"GET\",\n        url: BASE_URL + \"/thong_ke_ngay/\" + ngay + \"/so_luot_vao.json\",\n        suKienInfo: {\n            thoi_diem: thoiDiem,\n            ngay: ngay,\n            thang: thang,\n            khoang_cach: kc + \" cm\",\n            nguong: nguong + \" cm\",\n            timestamp_bao_ve: tsBaoVe\n        }\n    }];\n}\n\n// Vùng trước cửa trống (kc >= nguong) -> Mở khóa đón lượt tiếp theo\nif (daPhatHien) {\n    global.set(\"daPhatHienTruocCua\", false);\n}\nnode.status({ fill: \"green\", shape: \"ring\", text: \"Trống | Ngưỡng: \" + nguong + \"cm\" });\nreturn null;",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "global.set(\"daPhatHienTruocCua\", false);\nif (!global.get(\"nguong\")) global.set(\"nguong\", 30);",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 180,
+        "wires": [
+            [
+                "http_fb_clean"
+            ],
+            [
+                "http_get_count_clean"
+            ]
+        ]
+    },
+    {
+        "id": "http_get_count_clean",
+        "type": "http request",
+        "z": "tab_hcsr04_data_clean",
+        "name": "Đọc lượt vào trong ngày",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 430,
+        "y": 260,
+        "wires": [
+            [
+                "fn_save_both_clean"
+            ]
+        ]
+    },
+    {
+        "id": "fn_save_both_clean",
+        "type": "function",
+        "z": "tab_hcsr04_data_clean",
+        "name": "Ghi lịch sử + Cập nhật thống kê ngày",
+        "func": "const BASE_URL = \"https://vl-smarthouse-default-rtdb.asia-southeast1.firebasedatabase.app\";\nconst soLuotCu = Number(msg.payload) || 0;\nconst soLuotMoi = soLuotCu + 1;\nconst info = msg.suKienInfo;\n\nconst msgLichSu = {\n    method: \"POST\",\n    url: BASE_URL + \"/lich_su_su_kien.json\",\n    payload: {\n        thoi_diem: info.thoi_diem,\n        ngay: info.ngay,\n        thang: info.thang,\n        su_kien: \"Phát hiện người vào cửa\",\n        khoang_cach: info.khoang_cach,\n        nguong: info.nguong,\n        che_do_bao_ve: \"Tắt\",\n        timestamp_bao_ve: info.timestamp_bao_ve,\n        luot_vao_den_hien_tai: soLuotMoi\n    }\n};\n\nconst msgThongKe = {\n    method: \"PUT\",\n    url: BASE_URL + \"/thong_ke_ngay/\" + info.ngay + \".json\",\n    payload: {\n        ngay: info.ngay,\n        thang: info.thang,\n        so_luot_vao: soLuotMoi\n    }\n};\n\nreturn [msgLichSu, msgThongKe];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 720,
+        "y": 260,
+        "wires": [
+            [
+                "http_fb_clean"
+            ],
+            [
+                "http_fb_clean"
+            ]
+        ]
+    },
+    {
+        "id": "http_fb_clean",
+        "type": "http request",
+        "z": "tab_hcsr04_data_clean",
+        "name": "Ghi dữ liệu lên Firebase",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1030,
+        "y": 180,
+        "wires": [
+            [
+                "dbg_fb_clean"
+            ]
+        ]
+    },
+    {
+        "id": "link_in_baove_clean",
+        "type": "link in",
+        "z": "tab_hcsr04_data_clean",
+        "name": "NHAN_LOG_BAO_VE",
+        "links": [
+            "94ce23d3effd8ac7"
+        ],
+        "x": 755,
+        "y": 140,
+        "wires": [
+            [
+                "http_fb_clean"
+            ]
+        ]
+    },
+    {
+        "id": "dbg_fb_clean",
+        "type": "debug",
+        "z": "tab_hcsr04_data_clean",
+        "name": "Log phản hồi Firebase",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1280,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "mqtt_in_nguong_clean",
+        "type": "mqtt in",
+        "z": "tab_hcsr04_data_clean",
+        "name": "Nhận ngưỡng từ biến trở",
+        "topic": "nhom10/cua/nguong",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "broker_clean_01",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 130,
+        "y": 360,
+        "wires": [
+            [
+                "fn_nguong_clean"
+            ]
+        ]
+    },
+    {
+        "id": "fn_nguong_clean",
+        "type": "function",
+        "z": "tab_hcsr04_data_clean",
+        "name": "Cập nhật ngưỡng khoảng cách",
+        "func": "const val = Number(msg.payload);\nif (!isNaN(val) && val > 0) {\n    global.set(\"nguong\", val);\n    node.status({ fill: \"blue\", shape: \"dot\", text: \"Ngưỡng: \" + val + \" cm\" });\n}\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 450,
+        "y": 360,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "broker_clean_01",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "127.0.0.1",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true
+    }
+]

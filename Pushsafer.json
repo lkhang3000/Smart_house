@@ -1,0 +1,305 @@
+[
+    {
+        "id": "tab_req6_pushsafer",
+        "type": "tab",
+        "label": "Cảnh báo Pushsafer",
+        "disabled": false,
+        "info": "Yêu cầu #6 (ID 9): Gửi thông báo nhanh qua Pushsafer khi chế độ bảo vệ đang bật."
+    },
+    {
+        "id": "mqtt_in_kc_ps06",
+        "type": "mqtt in",
+        "z": "tab_req6_pushsafer",
+        "name": "Nhận khoảng cách HC-SR04",
+        "topic": "nhom10/cua/khoang-cach",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "broker_ps_06",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 140,
+        "wires": [
+            [
+                "fn_pushsafer_logic_06"
+            ]
+        ]
+    },
+    {
+        "id": "mqtt_in_door_ps06",
+        "type": "mqtt in",
+        "z": "tab_req6_pushsafer",
+        "name": "Nhận trạng thái cửa (nếu có)",
+        "topic": "nhom10/cua/trang-thai",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "broker_ps_06",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 220,
+        "wires": [
+            [
+                "fn_pushsafer_logic_06"
+            ]
+        ]
+    },
+    {
+        "id": "btn_test_ps06",
+        "type": "ui-button",
+        "z": "tab_req6_pushsafer",
+        "group": "ui_grp_pushsafer_06",
+        "name": "Nút gửi thử Pushsafer",
+        "label": "Gửi thử cảnh báo Pushsafer",
+        "order": 2,
+        "width": "6",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "bell-ring",
+        "iconPosition": "left",
+        "payload": "TEST_PUSHSAFER",
+        "payloadType": "str",
+        "topic": "TEST_PUSHSAFER",
+        "topicType": "str",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "x": 150,
+        "y": 300,
+        "wires": [
+            [
+                "fn_pushsafer_logic_06"
+            ]
+        ]
+    },
+    {
+        "id": "fn_pushsafer_logic_06",
+        "type": "function",
+        "z": "tab_req6_pushsafer",
+        "name": "Kiểm tra điều kiện & Gửi Pushsafer",
+        "func": "// ================== DÁN PRIVATE KEY PUSHSAFER VÀO ĐÂY ==================\nconst PRIVATE_KEY = \"DAN_PRIVATE_KEY_PUSHSAFER_VAO_DAY\";\n// =======================================================================\n\nconst BASE_FB  = \"https://vl-smarthouse-default-rtdb.asia-southeast1.firebasedatabase.app\";\nconst baoVe    = Boolean(global.get(\"cheDoBaoVe\"));\nconst nguong   = Number(global.get(\"nguong\")) || 30;\nconst now      = Date.now();\nconst thoiDiem = new Date().toLocaleString(\"vi-VN\");\n\nfunction taoGoiTinPushsafer(tieuDe, noiDung) {\n    // d=a: gửi tất cả thiết bị đã đăng nhập | s=28: chuông báo động | v=3: rung mạnh | i=5: icon cảnh báo\n    const formBody =\n        \"k=\" + encodeURIComponent(PRIVATE_KEY) +\n        \"&d=a\" +\n        \"&t=\" + encodeURIComponent(tieuDe) +\n        \"&m=\" + encodeURIComponent(noiDung) +\n        \"&s=28\" +\n        \"&v=3\" +\n        \"&i=5\" +\n        \"&c=\" + encodeURIComponent(\"#FF0000\");\n\n    return {\n        method: \"POST\",\n        url: \"https://www.pushsafer.com/api\",\n        headers: { \"Content-Type\": \"application/x-www-form-urlencoded\" },\n        payload: formBody\n    };\n}\n\n// 1. Nút bấm gửi thử từ giao diện Web\nif (msg.topic === \"TEST_PUSHSAFER\" || msg.payload === \"TEST_PUSHSAFER\") {\n    node.status({ fill: \"blue\", shape: \"dot\", text: \"Đang gửi tin test Pushsafer...\" });\n    return [\n        taoGoiTinPushsafer(\n            \"[TEST] Giám sát cửa Nhóm 10\",\n            \"Kết nối Pushsafer thành công! Bảo vệ: \" + (baoVe ? \"ĐANG BẬT\" : \"Đang tắt\") + \" (\" + thoiDiem + \")\"\n        ),\n        null\n    ];\n}\n\n// 2. Trường hợp cửa mở khi chế độ bảo vệ đang BẬT\nif (msg.topic === \"nhom10/cua/trang-thai\") {\n    const st = String(msg.payload).trim().toUpperCase();\n    if (baoVe && (st === \"OPEN\" || st === \"MO\" || st === \"1\")) {\n        node.status({ fill: \"red\", shape: \"dot\", text: \"CẢNH BÁO: Cửa mở lúc bảo vệ BẬT!\" });\n        return [\n            taoGoiTinPushsafer(\n                \"CẢNH BÁO CỬA MỞ TRÁI PHÉP!\",\n                \"Cửa chuyển từ ĐÓNG sang MỞ khi chế độ bảo vệ đang BẬT lúc \" + thoiDiem\n            ),\n            null\n        ];\n    }\n    return null;\n}\n\n// 3. Trường hợp cảm biến HC-SR04 phát hiện người đứng trước cửa quá 5 giây\nconst kc = Number(msg.payload);\nif (isNaN(kc) || kc <= 0) return null;\n\nif (!baoVe) {\n    context.set(\"startTime\", null);\n    context.set(\"alertSent\", false);\n    node.status({ fill: \"grey\", shape: \"ring\", text: \"Bảo vệ TẮT (Không cảnh báo)\" });\n    return null;\n}\n\nif (kc < nguong) {\n    let startTime = context.get(\"startTime\");\n    if (!startTime) {\n        startTime = now;\n        context.set(\"startTime\", startTime);\n    }\n    const elapsed = (now - startTime) / 1000;\n    const daGui = Boolean(context.get(\"alertSent\"));\n\n    if (elapsed >= 5.0 && !daGui) {\n        context.set(\"alertSent\", true);\n        node.status({ fill: \"red\", shape: \"dot\", text: \"ĐÃ GỬI PUSHSAFER (>5s)!\" });\n\n        const msgPush = taoGoiTinPushsafer(\n            \"CẢNH BÁO AN NINH TRƯỚC CỬA!\",\n            \"Phát hiện người đứng trước cửa quá 5 giây! Khoảng cách: \" + kc + \" cm (Ngưỡng: \" + nguong + \" cm) lúc \" + thoiDiem\n        );\n\n        const dObj  = new Date();\n        const thang = dObj.getFullYear() + \"-\" + String(dObj.getMonth() + 1).padStart(2, \"0\");\n        const ngay  = thang + \"-\" + String(dObj.getDate()).padStart(2, \"0\");\n\n        const logFirebase = {\n            method: \"POST\",\n            url: BASE_FB + \"/lich_su_su_kien.json\",\n            payload: {\n                thoi_diem: thoiDiem,\n                ngay: ngay,\n                thang: thang,\n                su_kien: \"Cảnh báo Pushsafer: Đứng trước cửa quá 5s\",\n                khoang_cach: kc + \" cm\",\n                nguong: nguong + \" cm\",\n                che_do_bao_ve: \"Bật\",\n                timestamp_bao_ve: global.get(\"timestampBaoVe\") || \"Đang bật\",\n                luot_vao_den_hien_tai: \"Cảnh báo an ninh\"\n            }\n        };\n\n        return [msgPush, logFirebase];\n    }\n\n    if (!daGui) {\n        node.status({ fill: \"yellow\", shape: \"dot\", text: \"Đang đếm: \" + elapsed.toFixed(1) + \"s / 5.0s\" });\n    }\n    return null;\n}\n\n// Khoảng cách >= ngưỡng -> Reset bộ đếm\ncontext.set(\"startTime\", null);\ncontext.set(\"alertSent\", false);\nnode.status({ fill: \"green\", shape: \"dot\", text: \"Bảo vệ BẬT | An toàn (\" + kc + \"cm)\" });\nreturn null;",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "context.set(\"startTime\", null);\ncontext.set(\"alertSent\", false);",
+        "finalize": "",
+        "libs": [],
+        "x": 490,
+        "y": 220,
+        "wires": [
+            [
+                "http_send_pushsafer_06"
+            ],
+            [
+                "http_log_fb_ps06"
+            ]
+        ]
+    },
+    {
+        "id": "http_send_pushsafer_06",
+        "type": "http request",
+        "z": "tab_req6_pushsafer",
+        "name": "Gửi API Pushsafer",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 800,
+        "y": 180,
+        "wires": [
+            [
+                "dbg_pushsafer_06"
+            ]
+        ]
+    },
+    {
+        "id": "http_log_fb_ps06",
+        "type": "http request",
+        "z": "tab_req6_pushsafer",
+        "name": "Ghi log cảnh báo lên Firebase",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 830,
+        "y": 260,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "dbg_pushsafer_06",
+        "type": "debug",
+        "z": "tab_req6_pushsafer",
+        "name": "Phản hồi Pushsafer",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1040,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "ui_tpl_ps_info_06",
+        "type": "ui-template",
+        "z": "tab_req6_pushsafer",
+        "group": "ui_grp_pushsafer_06",
+        "page": "",
+        "ui": "",
+        "name": "Thông tin điều kiện Pushsafer",
+        "order": 1,
+        "width": "12",
+        "height": "3",
+        "head": "",
+        "format": "<template>\n  <div style=\"padding: 8px 4px; font-family: sans-serif; font-size: 14px; line-height: 1.6;\">\n    <div style=\"font-weight: bold; margin-bottom: 4px;\">Điều kiện kích hoạt thông báo nhanh qua Pushsafer (ID 9):</div>\n    <ul style=\"margin: 0; padding-left: 20px;\">\n      <li>Chế độ bảo vệ <b>ĐANG BẬT</b> và phát hiện người đứng trước cửa liên tục <b>quá 5 giây</b>.</li>\n      <li>Chế độ bảo vệ <b>ĐANG BẬT</b> và cửa chuyển trạng thái từ <b>Đóng sang Mở</b>.</li>\n    </ul>\n  </div>\n</template>",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 160,
+        "y": 380,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "broker_ps_06",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "127.0.0.1",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true
+    },
+    {
+        "id": "ui_grp_pushsafer_06",
+        "type": "ui-group",
+        "name": "Thông báo Pushsafer (ID 9)",
+        "page": "ui_page_thongke_v2",
+        "width": "12",
+        "height": "1",
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "ui_page_thongke_v2",
+        "type": "ui-page",
+        "name": "Thống kê & Lịch sử",
+        "ui": "4031b3848a315c13",
+        "path": "/thong-ke",
+        "icon": "chart-bar",
+        "layout": "grid",
+        "theme": "b0ad606b29dd264f",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 3,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "4031b3848a315c13",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "b0ad606b29dd264f",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "1bbec8a84e75961e",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.39.0"
+        }
+    }
+]
