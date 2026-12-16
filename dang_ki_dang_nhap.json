@@ -1,0 +1,331 @@
+[
+    {
+        "id": "fbf5a9767fe79392",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "247a1d970cd9f77a",
+        "type": "ui-template",
+        "z": "fbf5a9767fe79392",
+        "group": "514fb9d580306316",
+        "page": "",
+        "ui": "",
+        "name": "Giao diện Đăng nhập & Đăng ký",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n  <div class=\"auth-wrapper\">\n    <section v-if=\"currentUser\" class=\"auth-card auth-logged\">\n      <p class=\"auth-id\">ID 11 · Quản lý tài khoản</p>\n      <h3>Xin chào, {{ currentUser }}!</h3>\n      <p class=\"auth-desc\">Đăng nhập thành công. Bạn có thể sang trang <strong>Quản lý cửa</strong>.</p>\n      <button type=\"button\" class=\"auth-btn auth-btn-logout\" @click=\"handleLogout\">Đăng xuất</button>\n    </section>\n\n    <div v-else class=\"auth-grid\">\n      <section class=\"auth-card\">\n        <h3>Đăng nhập</h3>\n        <p class=\"auth-id\">ID 11 · Xác thực tài khoản</p>\n        <form @submit.prevent=\"handleLogin\">\n          <label class=\"auth-label\">Tên đăng nhập</label>\n          <input v-model=\"loginUser\" type=\"text\" class=\"auth-input\" placeholder=\"Nhập tên đăng nhập\" required />\n          <label class=\"auth-label\">Mật khẩu</label>\n          <input v-model=\"loginPass\" type=\"password\" class=\"auth-input\" placeholder=\"Nhập mật khẩu\" required />\n          <button type=\"submit\" class=\"auth-btn\" :disabled=\"loading\">Đăng nhập</button>\n        </form>\n      </section>\n\n      <section class=\"auth-card\">\n        <h3>Đăng ký tài khoản</h3>\n        <p class=\"auth-id\">ID 11 · Lưu trên Firebase</p>\n        <form @submit.prevent=\"handleRegister\">\n          <label class=\"auth-label\">Tên đăng nhập</label>\n          <input v-model=\"regUser\" type=\"text\" class=\"auth-input\" placeholder=\"Nhập tên đăng nhập mới\" required />\n          <label class=\"auth-label\">Mật khẩu</label>\n          <input v-model=\"regPass\" type=\"password\" class=\"auth-input\" placeholder=\"Nhập mật khẩu\" required />\n          <button type=\"submit\" class=\"auth-btn\" :disabled=\"loading\">Đăng ký</button>\n        </form>\n      </section>\n    </div>\n\n    <div v-if=\"statusMsg\" :class=\"['auth-alert', 'auth-alert-' + statusType]\">{{ statusMsg }}</div>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return {\n      loginUser: '', loginPass: '', regUser: '', regPass: '',\n      currentUser: null, loading: false, statusMsg: '', statusType: 'info'\n    }\n  },\n  watch: {\n    msg(newMsg) {\n      if (!newMsg || !newMsg.payload || newMsg.payload.type !== 'auth_result') return;\n      const res = newMsg.payload;\n      this.loading = false;\n      this.statusMsg = res.message;\n      this.statusType = res.success ? 'success' : 'error';\n      if (res.action === 'login' && res.success) {\n        this.currentUser = res.username;\n        this.loginPass = '';\n      } else if (res.action === 'register' && res.success) {\n        this.regUser = ''; this.regPass = '';\n      } else if (res.action === 'logout') {\n        this.currentUser = null;\n      }\n    }\n  },\n  methods: {\n    handleLogin() {\n      this.loading = true; this.statusMsg = 'Đang kiểm tra...'; this.statusType = 'info';\n      this.send({ action: 'login', payload: { username: this.loginUser.trim(), password: this.loginPass } });\n    },\n    handleRegister() {\n      this.loading = true; this.statusMsg = 'Đang lưu lên Firebase...'; this.statusType = 'info';\n      this.send({ action: 'register', payload: { username: this.regUser.trim(), password: this.regPass } });\n    },\n    handleLogout() {\n      this.currentUser = null; this.statusMsg = 'Đã đăng xuất.'; this.statusType = 'info';\n      this.send({ action: 'logout', payload: {} });\n    }\n  }\n}\n</script>\n\n<style>\n.auth-wrapper { width: 100%; max-width: 880px; margin: 0 auto; padding: 8px; box-sizing: border-box; color: #20323e; }\n.auth-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }\n.auth-card { background: #f2f7fa; border: 1px solid #b9c5cb; border-radius: 8px; padding: 20px; box-sizing: border-box; }\n.auth-logged { max-width: 480px; margin: 0 auto; text-align: center; }\n.auth-card h3 { margin: 0; font-size: 18px; }\n.auth-id { margin: 4px 0 14px; font-size: 13px; font-weight: 600; color: #315a74; }\n.auth-desc { margin: 10px 0 18px; font-size: 14px; color: #52636d; }\n.auth-label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 4px; }\n.auth-input { width: 100%; padding: 9px 12px; border: 1px solid #b9c5cb; border-radius: 6px; background: #fff; font-size: 14px; box-sizing: border-box; }\n.auth-btn { width: 100%; margin-top: 16px; padding: 10px 16px; border: none; border-radius: 6px; background: #245574; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }\n.auth-btn:disabled { opacity: 0.6; cursor: not-allowed; }\n.auth-btn-logout { width: auto; background: #b71c1c; padding: 9px 22px; }\n.auth-alert { margin-top: 14px; padding: 10px 14px; border-radius: 6px; font-size: 14px; font-weight: 500; }\n.auth-alert-info { background: #e3f2fd; color: #0d47a1; }\n.auth-alert-success { background: #e8f5e9; color: #1b5e20; }\n.auth-alert-error { background: #ffebee; color: #b71c1c; }\n</style>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 310,
+        "y": 200,
+        "wires": [
+            [
+                "35246628a94c0e3e"
+            ]
+        ]
+    },
+    {
+        "id": "35246628a94c0e3e",
+        "type": "function",
+        "z": "fbf5a9767fe79392",
+        "name": "Cấu hình Firebase & Phân loại",
+        "func": "const FIREBASE_URL = 'https://vl-smarthouse-default-rtdb.asia-southeast1.firebasedatabase.app';\n\nconst action = msg.action;\nif (action === 'logout') {\n    flow.set('currentUser', null);\n    const uiMsg = { payload: { type: 'auth_result', action: 'logout', success: true, message: 'Đã đăng xuất.' } };\n    const bannerMsg = { payload: { username: null } };\n    return [null, null, uiMsg, bannerMsg];\n}\n\nconst username = (msg.payload && msg.payload.username || '').trim();\nconst password = (msg.payload && msg.payload.password || '');\n\nif (!username || !password) {\n    const errMsg = { payload: { type: 'auth_result', action, success: false, message: 'Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.' } };\n    return [null, null, errMsg, null];\n}\n\nif (/[.#$\\[\\]\\/]/.test(username)) {\n    const errMsg = { payload: { type: 'auth_result', action, success: false, message: 'Tên đăng nhập không được chứa ký tự đặc biệt (. # $ [ ] /).' } };\n    return [null, null, errMsg, null];\n}\n\nmsg.firebaseUrl = FIREBASE_URL;\nmsg.authData = { username, password };\nmsg.method = 'GET';\nmsg.url = `${FIREBASE_URL}/users/${encodeURIComponent(username)}.json`;\n\nif (action === 'register') return [msg, null, null, null];\nif (action === 'login') return [null, msg, null, null];\nreturn [null, null, null, null];",
+        "outputs": 4,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 360,
+        "wires": [
+            [
+                "ccbe5c261d2e63d2"
+            ],
+            [
+                "0de9ac199a8d439b"
+            ],
+            [
+                "247a1d970cd9f77a"
+            ],
+            [
+                "7ba06bfabc85fd3b"
+            ]
+        ]
+    },
+    {
+        "id": "ccbe5c261d2e63d2",
+        "type": "http request",
+        "z": "fbf5a9767fe79392",
+        "name": "GET kiểm tra trùng",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 410,
+        "y": 480,
+        "wires": [
+            [
+                "29465b1850aa5a6b"
+            ]
+        ]
+    },
+    {
+        "id": "29465b1850aa5a6b",
+        "type": "function",
+        "z": "fbf5a9767fe79392",
+        "name": "Kiểm tra & Tạo PUT",
+        "func": "if (msg.payload !== null && msg.payload !== undefined) {\n    msg.payload = {\n        type: 'auth_result', action: 'register', success: false,\n        message: `Tên đăng nhập \"${msg.authData.username}\" đã tồn tại!`\n    };\n    return [null, msg];\n}\n\nmsg.method = 'PUT';\nmsg.url = `${msg.firebaseUrl}/users/${encodeURIComponent(msg.authData.username)}.json`;\nmsg.payload = {\n    username: msg.authData.username,\n    password: msg.authData.password,\n    createdAt: new Date().toISOString()\n};\nreturn [msg, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 600,
+        "y": 600,
+        "wires": [
+            [
+                "36b135ecc95c0864"
+            ],
+            [
+                "247a1d970cd9f77a"
+            ]
+        ]
+    },
+    {
+        "id": "36b135ecc95c0864",
+        "type": "http request",
+        "z": "fbf5a9767fe79392",
+        "name": "PUT lưu Firebase",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 450,
+        "y": 720,
+        "wires": [
+            [
+                "d7af6bd5604845fd"
+            ]
+        ]
+    },
+    {
+        "id": "d7af6bd5604845fd",
+        "type": "function",
+        "z": "fbf5a9767fe79392",
+        "name": "Báo đăng ký thành công",
+        "func": "msg.payload = {\n    type: 'auth_result', action: 'register', success: true,\n    message: `Đăng ký tài khoản \"${msg.authData.username}\" thành công! Bạn có thể đăng nhập ngay.`\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 650,
+        "y": 780,
+        "wires": [
+            [
+                "247a1d970cd9f77a"
+            ]
+        ]
+    },
+    {
+        "id": "0de9ac199a8d439b",
+        "type": "http request",
+        "z": "fbf5a9767fe79392",
+        "name": "GET lấy user",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 530,
+        "y": 980,
+        "wires": [
+            [
+                "1885858f0da1e76d"
+            ]
+        ]
+    },
+    {
+        "id": "1885858f0da1e76d",
+        "type": "function",
+        "z": "fbf5a9767fe79392",
+        "name": "Xác thực đăng nhập",
+        "func": "const dbUser = msg.payload;\nconst { username, password } = msg.authData;\n\nif (!dbUser || dbUser.password !== password) {\n    const errMsg = {\n        payload: { type: 'auth_result', action: 'login', success: false, message: 'Sai tên đăng nhập hoặc mật khẩu!' }\n    };\n    return [errMsg, null];\n}\n\nflow.set('currentUser', username);\n\nconst okMsg = {\n    payload: { type: 'auth_result', action: 'login', success: true, username, message: `Đăng nhập thành công! Xin chào ${username}.` }\n};\nconst bannerMsg = { payload: { username } };\nreturn [okMsg, bannerMsg];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 700,
+        "y": 1320,
+        "wires": [
+            [
+                "247a1d970cd9f77a"
+            ],
+            [
+                "7ba06bfabc85fd3b"
+            ]
+        ]
+    },
+    {
+        "id": "7ba06bfabc85fd3b",
+        "type": "ui-template",
+        "z": "fbf5a9767fe79392",
+        "group": "514fb9d580306316",
+        "page": "",
+        "ui": "",
+        "name": "Thanh hiển thị tài khoản",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n  <div class=\"user-bar\">\n    <span v-if=\"username\">Tài khoản đang đăng nhập: <strong>{{ username }}</strong></span>\n    <span v-else class=\"user-bar-warn\">Chưa đăng nhập — vui lòng sang mục Đăng ký / Đăng nhập</span>\n    <button v-if=\"username\" type=\"button\" class=\"user-bar-btn\" @click=\"send({ action: 'logout', payload: {} })\">Đăng xuất</button>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() { return { username: null } },\n  watch: {\n    msg(newMsg) {\n      if (newMsg && newMsg.payload && 'username' in newMsg.payload) {\n        this.username = newMsg.payload.username;\n      }\n    }\n  }\n}\n</script>\n\n<style>\n.user-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: #f2f7fa; border: 1px solid #b9c5cb; border-radius: 6px; color: #20323e; font-size: 14px; }\n.user-bar-warn { color: #b71c1c; font-weight: 500; }\n.user-bar-btn { padding: 5px 12px; border: none; border-radius: 5px; background: #245574; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; }\n</style>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1190,
+        "y": 1120,
+        "wires": [
+            [
+                "35246628a94c0e3e"
+            ]
+        ]
+    },
+    {
+        "id": "514fb9d580306316",
+        "type": "ui-group",
+        "name": "Đăng ký tài khoản",
+        "page": "6f3d8ee0b43a5408",
+        "width": "8",
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "6f3d8ee0b43a5408",
+        "type": "ui-page",
+        "name": "Đăng ký",
+        "ui": "f2a9b8aa43d21dad",
+        "path": "/dang-ky",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "2c957934c31a3579",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 3,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "f2a9b8aa43d21dad",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "2c957934c31a3579",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "1dc1be17499e0ea8",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.35.0"
+        }
+    }
+]
